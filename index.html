@@ -56,6 +56,7 @@ body[data-map="east"] #mapWrap,body[data-map="east"] .fm-wrap{background:var(--s
 .mapframe{fill:none;stroke:var(--coast);opacity:.6}
 .compass{stroke:var(--coast);fill:none;stroke-width:2;opacity:.7}.compass .cf{fill:var(--coast);stroke:none}
 .sglyph{pointer-events:none}
+.ny-note{border:2px solid #C3302A;border-radius:10px;padding:8px 12px;background:color-mix(in srgb,#C3302A 8%,transparent)}.ny-note b{color:#C3302A}
 .trial{border:2px solid var(--card);background:color-mix(in srgb,var(--card) 12%,transparent);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px;line-height:1.6}
 .trial p{margin:4px 0}.trial-h{font-weight:700;color:var(--ink)}.trial-s{font-size:12px;color:var(--muted)}.trial .perks{margin:6px 0;padding-left:1.2em}.trial .perks li{margin:3px 0}
 .reward{border:2px solid var(--card);background:color-mix(in srgb,var(--card) 14%,transparent);border-radius:12px;padding:10px 12px 6px;margin:8px 0 12px;text-align:center}
@@ -221,8 +222,14 @@ body[data-wait] #action button,body[data-wait] #action .cardbtn{pointer-events:n
 .confetti i{position:absolute;top:-16px;height:14px;border-radius:2px;animation-name:fall;animation-timing-function:linear;animation-fill-mode:forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(760deg)}}
 .qex{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg);line-height:1.7;font-size:14px}
-.roulette{font-family:var(--f-display);font-size:clamp(28px,8vw,44px);text-align:center;padding:18px 8px;border:3px dashed var(--goal);border-radius:14px;margin:4px 0 12px}
-.roulette.hit{color:var(--goal);border-style:solid;animation:pop .35s ease-out}
+/* destination roulette: styled like a train's rolling destination sign (方向幕) */
+.roulette{position:relative;overflow:hidden;background:#1B1915;color:#FFF8E6;border-radius:8px;padding:14px 10px 14px 50px;margin:4px 0 12px;text-align:center;
+  font-family:var(--f-display);font-size:clamp(26px,7.5vw,42px);line-height:1.25;white-space:nowrap;box-shadow:inset 0 12px 10px -8px #000,inset 0 -12px 10px -8px #000}
+.roulette .lab{position:absolute;left:10px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--f-body);font-size:12px;font-weight:700;line-height:1.1;letter-spacing:.1em;background:#C3302A;color:#fff;padding:6px 3px;border-radius:3px}
+.roulette .rt{display:inline-block}
+.roulette .gh{position:absolute;left:50px;right:10px;opacity:.35;filter:blur(2px)}.roulette .gh1{top:-.95em}.roulette .gh2{bottom:-.95em}
+.roulette.roll .rt{filter:blur(1.3px);transform:scaleY(1.06)}.roulette:not(.roll) .gh{display:none}
+.roulette.hit .rt{animation:pop .35s ease-out}
 @keyframes pop{0%{transform:scale(.85)}70%{transform:scale(1.06)}100%{transform:scale(1)}}
 .sq-shop{fill:var(--shop)}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:10px;font-weight:700;z-index:60;max-width:calc(100% - 32px);text-align:center}
@@ -310,6 +317,22 @@ body.dotfont .msgwin .scene-text{font-family:"DotGothic16",var(--f-body);font-we
 .t-row .btn{padding:10px 4px}
 .t-note{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
 @media (min-width:821px){#action{order:1}#log{order:2}#playersBox{order:3}}
+/* iPad landscape and short wide screens: keep the owner list in view */
+@media (min-width:821px) and (max-width:1280px){header h1{display:none}}
+@media (min-width:821px) and (max-height:1100px){
+  aside{gap:8px}
+  aside .box{padding:10px}
+  #log{gap:6px}
+  #log .scene{height:clamp(110px,17vh,180px);width:auto;max-width:100%;margin-inline:auto}
+  #log .scene-text{font-size:16px;line-height:1.55;min-height:3.1em}
+  #log .loglabel,#log ol li:nth-child(n+3){display:none}
+  #players .pl{padding:4px 8px}
+  #players .pl .sub{display:none}
+}
+@media (min-width:821px) and (max-height:780px){
+  #log .scene{height:clamp(100px,14vh,160px)}
+  #log ol{display:none}
+}
 @media (max-width:820px){
   body{gap:6px;padding-block:6px}
   header{gap:6px}
@@ -359,7 +382,7 @@ body.dotfont .msgwin .scene-text{font-family:"DotGothic16",var(--f-body);font-we
   body[data-view="roll"] .scene-text{font-size:18px}
   body[data-view="map"] #log .loglabel,body[data-view="map"] #log ol,body[data-view="cpu"] #log .loglabel,body[data-view="cpu"] #log ol{display:none}
 }
-@media (prefers-reduced-motion:reduce){.tok,.tok .tokin{transition:none}.tok.cur .tokring{animation:none;opacity:.9}.goalring{animation:none}.scene-hint.tap::after,.roulette.hit{animation:none}}
+@media (prefers-reduced-motion:reduce){.tok,.tok .tokin{transition:none}.tok.cur .tokring{animation:none;opacity:.9}.goalring{animation:none}.scene-hint.tap::after,.roulette.hit .rt{animation:none}}
 
 /* ===== 外観：昭和ホーロー看板（太い縁取り・ずらした影・クリーム地） ===== */
 :root{--bg:#E6DCC4;--panel:#FFF8E6;--ink:#1B1915;--muted:#5E574A;--line:#CDBF9F;--edge:#1B1915;--shadow:#1B1915;
@@ -464,6 +487,9 @@ html[data-econ="slump"] #mapWrap{background:color-mix(in srgb,var(--land) 78%,#7
 .dice-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .dice-avg{font-family:var(--f-display);font-size:22px;font-weight:800;margin:2px 0;font-variant-numeric:tabular-nums}.dice-avg small{font-size:11px;font-weight:600;color:var(--muted);margin-left:6px}
 .dbars{display:block;max-width:100%;height:auto}.dice-total{margin:6px 0}
+.dice.set .die{animation:diepop .38s cubic-bezier(.2,1.6,.4,1);box-shadow:0 0 0 3px var(--accent)}
+@keyframes diepop{0%{transform:scale(1.45)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.dice.set .die{animation:none}}
 .pchg{font-style:normal;font-size:11px;font-weight:800;margin-left:3px}.pchg.up{color:#2C6BE0}.pchg.dn{color:#C3302A}
 </style>
 
@@ -1320,22 +1346,31 @@ function buildGraph(id){CUR_MAP=id;MAP=MAPS[id];STATIONS=MAP.stations;VW=MAP.w;V
 function useMap(id){id=MAPS[id]?id:"east";document.body.dataset.map=id;if(CUR_MAP!==id){buildGraph(id);initMap();scale=innerWidth<=820?.62:.72;applyZoom()}$("h1").textContent=MAP.title}
 function bfs(src){const d={[src]:0},q=[src];while(q.length){const u=q.shift();for(const v of ADJ[u])if(d[v]==null){d[v]=d[u]+1;q.push(v)}}return d}
 const distTo=id=>distCache[id]||(distCache[id]=bfs(id));
-function reach(start,steps,dest,exact){
-  const res=new Map(),seen=new Set();
-  (function go(u,p,left,path){
-    const key=u+"|"+p+"|"+left;if(seen.has(key))return;seen.add(key);
-    if(!exact&&u===dest&&path.length>1){if(!res.has(u))res.set(u,path.slice());return}
-    if(left===0){if(!res.has(u))res.set(u,path.slice());return}
+/* hit(id)を渡すと、同じ行き先なら「hitのマスを通る道」を優先して残す（たかり狸の押し付け用） */
+function reach(start,steps,dest,exact,hit){
+  const res=new Map(),got=new Set(),seen=new Set();
+  const put=(u,path,f)=>{if(!res.has(u)||(f&&!got.has(u))){res.set(u,path.slice());if(f)got.add(u)}};
+  (function go(u,p,left,path,f){
+    const key=u+"|"+p+"|"+left+"|"+f;if(seen.has(key))return;seen.add(key);
+    if(!exact&&u===dest&&path.length>1){put(u,path,f);return}
+    if(left===0){put(u,path,f);return}
     let nb=ADJ[u].filter(v=>v!==p);if(!nb.length)nb=ADJ[u];
-    for(const v of nb){path.push(v);go(v,u,left-1,path);path.pop()}
-  })(start,null,steps,[start]);
+    for(const v of nb){path.push(v);go(v,u,left-1,path,f||(hit?hit(v):0)?1:0);path.pop()}
+  })(start,null,steps,[start],0);
   return res;
 }
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,window.__FAST?0:ms));
-const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+/* game randomness: every draw between two autosaves is recorded, so quitting the app and coming back replays the same results (a thrown die stays thrown) */
+let RLOG=null,RQ={d:[],o:[]},RESUMED=false;
+function saveRlog(){try{localStorage.setItem("kks2-rlog",JSON.stringify(RLOG))}catch(e){}}
+function gr(k){const q=RQ[k];if(q&&q.length)return q.shift();const v=Math.random();if(RLOG&&S&&RLOG.gid===S.gid&&RLOG.tid===S.tid){RLOG[k].push(v);saveRlog()}return v}
+const GR=()=>gr("o");
+const rnd=(a,b)=>a+Math.floor(gr("o")*(b-a+1));
+const drnd=(a,b)=>a+Math.floor(gr("d")*(b-a+1));
+const crnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const r100=v=>Math.round(v/100)*100;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1422,7 +1457,7 @@ function typeText(text){const el=$("#sceneText");if(typing)typing.finish();el.in
   const tick=()=>{let k=0;while(ni<nodes.length&&k<1){const[n,t]=nodes[ni];ci++;n.nodeValue=t.slice(0,ci);if(ci>=t.length){ni++;ci=0}k++}if(ni>=nodes.length)finish()};
   const iv=setInterval(tick,ms);const finish=()=>{clearInterval(iv);nodes.forEach(([n,t])=>n.nodeValue=t);if(typing===me)typing=null};const me={finish};typing=me;return total*ms}
 function setScene(key,text,mode){if(key&&key!==curScene){curScene=key;$("#scene").innerHTML=artHTML(key)}if(text!=null){msgMode(mode);typeText(text)}}
-const BIG_SAY=new Set(["yokai","mischief","bigyokai","pass","oharai","bad","attack","guard","warp","fuku","mono"]);
+const BIG_SAY=new Set(["newyear","yokai","mischief","mis_nap","mis_party","mis_card","mis_sell","mis_figs","bigyokai","pass","oharai","bad","attack","guard","warp","fuku","mono"]);
 const bigOn=()=>GP.bigFx!==false;
 function bigOpen(key){const cut=$("#bigCut"),veil=$("#bigVeil"),box=$("#log");box.style.minHeight=box.offsetHeight+"px";$("#bigPic").innerHTML=artHTML(key);cut.appendChild($("#msgWin"));cut.classList.remove("leave","tap");veil.classList.remove("leave");veil.hidden=false;cut.hidden=false}
 function bigClose(){return new Promise(r=>{const cut=$("#bigCut"),veil=$("#bigVeil");const fin=()=>{const box=$("#log");box.insertBefore($("#msgWin"),box.querySelector(".loglabel"));box.style.minHeight="";cut.hidden=true;veil.hidden=true;cut.classList.remove("leave","tap");veil.classList.remove("leave");cut.onclick=null;r()};
@@ -1449,6 +1484,9 @@ const Store={cloud:null,q:Promise.resolve(),
     return this.q}
 };
 function autosave(){if(S)Store.set("auto",S)}
+function newWindow(){if(RESUMED){RESUMED=false}else{if(!S.gid)S.gid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);S.tid=(S.tid||0)+1;RQ={d:[],o:[]};RLOG={gid:S.gid,tid:S.tid,d:[],o:[]};saveRlog()}autosave()}
+function loadRlog(){RQ={d:[],o:[]};RLOG=null;RESUMED=false;let L=null;try{L=JSON.parse(localStorage.getItem("kks2-rlog"))}catch(e){}
+  if(L&&S&&S.gid&&L.gid===S.gid&&L.tid===S.tid&&Array.isArray(L.d)&&Array.isArray(L.o)){RLOG=L;RQ={d:L.d.slice(),o:L.o.slice()};RESUMED=true}}
 async function encodeState(o){const bytes=new TextEncoder().encode(JSON.stringify(o));let out=bytes,tag="KKS2:";
   if(window.CompressionStream){try{out=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());tag="KKS2Z:"}catch(e){out=bytes}}
   let s="";for(let i=0;i<out.length;i+=0x8000)s+=String.fromCharCode.apply(null,out.subarray(i,i+0x8000));return tag+btoa(s)}
@@ -1609,11 +1647,20 @@ function drawMapBg(svg){const g=el("g",{"aria-hidden":"true"},svg),east=CUR_MAP=
     el("path",{d:"M0 -64 L10 0 L0 64 L-10 0Z M-64 0 L0 10 L64 0 L0 -10Z"},c);el("path",{d:"M0 -64 L10 0 L-10 0Z",class:"cf"},c);el("text",{y:-72,"text-anchor":"middle","font-size":22,class:"cf"},c,"北")}
   else el("rect",{x:0,y:0,width:VW,height:VH,fill:"var(--land)"},g);
   el("rect",{x:6,y:6,width:VW-12,height:VH-12,class:"mapframe","stroke-width":5},g);el("rect",{x:16,y:16,width:VW-32,height:VH-32,class:"mapframe","stroke-width":1.5},g);
-  gSeason=el("g",{class:"sglyph"},g);mapSeason=null;drawSeasonGlyphs()}
+  gSeason=el("g",{class:"sglyph"},g);mapSeason=null;drawSeasonGlyphs();gNY=el("g",{class:"sglyph"},g);drawNY()}
 const GLYPH={spring:`<g fill="#F3A6C0" stroke="#D97A9C" stroke-width=".8">${[0,72,144,216,288].map(a=>`<ellipse rx="3.2" ry="5.5" transform="rotate(${a}) translate(0 -5)"/>`).join("")}<circle r="2" fill="#F7D46A" stroke="none"/></g>`,
   summer:`<g fill="#7DBF6A" stroke="#4E8F45" stroke-width=".8"><path d="M0 8 C-8 0 -6 -9 0 -10 C6 -9 8 0 0 8Z"/><path d="M0 8 L0 -6" fill="none"/></g>`,
   autumn:`<g fill="#E07A2E" stroke="#B4531A" stroke-width=".8"><path d="M0 -10 L3 -4 L9 -6 L6 0 L10 3 L4 4 L5 10 L0 6 L-5 10 L-4 4 L-10 3 L-6 0 L-9 -6 L-3 -4Z"/></g>`,
   winter:`<g stroke="#8FAFD0" stroke-width="2" stroke-linecap="round">${[0,60,120].map(a=>`<path d="M0 -8 L0 8" transform="rotate(${a})"/>`).join("")}</g>`};
+/* 新春特別運行：毎年12/19〜1/11（日本時間）に始めたゲームだけ、お正月仕様になる */
+function nyNow(){if(window.__NY!=null)return !!window.__NY;const t=new Date(Date.now()+9*36e5),m=t.getUTCMonth()+1,d=t.getUTCDate();return (m===12&&d>=19)||(m===1&&d<=11)}
+const NY_GIFT=5000;let gNY=null;
+const KADO=`<g stroke="#1B1915" stroke-width="1.6" stroke-linejoin="round"><path d="M-9 -2 L-11 -14 Q-13 -20 -8 -22 L8 -22 Q13 -20 11 -14 L9 -2Z" fill="#2C8448"/><path d="M-7 -8 L-6 -32 L-2 -36 L-2 -8Z" fill="#5FAE5A"/><path d="M-2 -8 L-1 -44 L3 -48 L3 -8Z" fill="#5FAE5A"/><path d="M3 -8 L3 -28 L7 -31 L8 -8Z" fill="#5FAE5A"/><path d="M-10 -10 L10 -10 L9 8 L-9 8Z" fill="#C9A26A"/><path d="M-10 -4 L10 -4 M-9.6 2 L9.6 2" fill="none" stroke-width="1.4"/></g><circle cx="-9" cy="-16" r="2" fill="#C3302A"/><circle cx="-6" cy="-19" r="2" fill="#C3302A"/>`;
+function drawNY(){if(!gNY)return;gNY.innerHTML="";if(!S||!S.ny)return;
+  const at=n=>{const st=STATIONS.find(x=>x[0]===n);return st?[st[1],st[2]]:null};
+  ["東京","仙台","札幌","新潟","金沢","盛岡","長野","大宮"].forEach(n=>{const q=at(n);if(!q)return;const g=el("g",{transform:`translate(${(q[0]-34).toFixed(0)} ${(q[1]-12).toFixed(0)}) scale(1.25)`},gNY);g.innerHTML=KADO});
+  const c=at("銚子");if(c){const E=CUR_MAP==="east",x=c[0]+(E?78:6),y=c[1]+(E?-26:96),g=el("g",{transform:`translate(${x.toFixed(0)} ${y.toFixed(0)})`},gNY);
+    g.innerHTML=`<g stroke="#C3302A" stroke-width="3" stroke-linecap="round" opacity=".8">${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<path d="M${(31*Math.cos(a)).toFixed(1)} ${(31*Math.sin(a)).toFixed(1)} L${(42*Math.cos(a)).toFixed(1)} ${(42*Math.sin(a)).toFixed(1)}"/>`}).join("")}</g><circle r="24" fill="#E0483D" stroke="#1B1915" stroke-width="2.5"/><path d="M-30 12 q8 -5 16 0 t16 0 t16 0 t16 0" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".9"/>`}}
 function drawSeasonGlyphs(){if(!gSeason)return;const k=document.documentElement.dataset.season||"spring";if(mapSeason===k)return;mapSeason=k;gSeason.innerHTML="";
   let seed=k.length*7919+13;const rr=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};let n=0;
   for(let t=0;t<900&&n<70;t++){const x=40+rr()*(VW-80),y=40+rr()*(VH-80);
@@ -1657,7 +1704,7 @@ function applyZoom(){const svg=$("#map"),W=Math.max(baseW(),VW*scale);svg.style.
 function focus(id,smooth=true){const w=$("#mapWrap"),sc=$("#map").clientWidth/VW,n=N[id];if(!n)return;w.scrollTo({left:n.x*sc-w.clientWidth/2,top:n.y*sc-w.clientHeight/2,behavior:smooth&&!reduce?"smooth":"auto"})}
 
 /* ---------- scene illustrations (placeholders; img/<key>.png or .webp on the site replaces them) ---------- */
-const SCENE_KEYS={roll:"サイコロを振る",move:"移動中",cpu:"CPUの番",plus:"青マス（収入）",minus:"赤マス（出費）",snow:"赤マス・冬（大雪）",sea:"航路の赤マス・海",card:"カードマス",bad:"災難カード",shop:"カード売り場",buy:"物件購入",roulette:"目的地ルーレット",arrive:"目的地到着",quiz:"クイズ出題",correct:"クイズ正解",yokai:"たかり狸が取り憑く",mischief:"たかり狸の悪さ",bigyokai:"大だぬきに化ける",pass:"妖怪の押し付け",oharai:"お祓い成功",attack:"邪魔カードの攻撃",guard:"お守りで防御",warp:"ぶっとび（ワープ）",rest:"運休（1回休み）",settle:"決算",promote:"称号の昇格",era:"時代の大波",crash:"時代の大波（暴落）",mono:"駅の独占",chouhan:"丁半カード",fuku:"福だぬき",yaku:"役の成立",news:"経済ニュース",season:"季節のイベント",bank:"銀行",ceremony:"結果発表",rank2:"表彰（2位）",rank3:"表彰（3位）",rank4:"表彰（4位）",lose:"最下位",win:"ゲーム終了（優勝）",title:"タイトル画面",s_spring:"季節の変わり目（春）",s_summer:"季節の変わり目（夏）",s_autumn:"季節の変わり目（秋）",s_winter:"季節の変わり目（冬）"};
+const SCENE_KEYS={roll:"サイコロを振る",move:"移動中",cpu:"CPUの番",plus:"青マス（収入）",minus:"赤マス（出費）",snow:"赤マス・冬（大雪）",sea:"航路の赤マス・海",card:"カードマス",bad:"災難カード",shop:"カード売り場",buy:"物件購入",roulette:"目的地ルーレット",arrive:"目的地到着",quiz:"クイズ出題",correct:"クイズ正解",yokai:"たかり狸が取り憑く",mischief:"たかり狸のいたずら",mis_nap:"たかり狸の昼寝",mis_party:"たかり狸の宴会",mis_card:"たかり狸がカードを食べる",mis_sell:"たかり狸が物件を半値で売る",mis_figs:"たかり狸が置物を買い込む",bigyokai:"大だぬきに化ける",pass:"妖怪の押し付け",oharai:"お祓い成功",attack:"邪魔カードの攻撃",guard:"お守りで防御",warp:"ぶっとび（ワープ）",rest:"運休（1回休み）",settle:"決算",promote:"称号の昇格",era:"時代の大波",crash:"時代の大波（暴落）",mono:"駅の独占",chouhan:"丁半カード",fuku:"福だぬき",yaku:"役の成立",news:"経済ニュース",season:"季節のイベント",bank:"銀行",ceremony:"結果発表",rank2:"表彰（2位）",rank3:"表彰（3位）",rank4:"表彰（4位）",lose:"最下位",win:"ゲーム終了（優勝）",title:"タイトル画面",s_spring:"季節の変わり目（春）",s_summer:"季節の変わり目（夏）",s_autumn:"季節の変わり目（秋）",s_winter:"季節の変わり目（冬）",newyear:"新春特別運行（お年玉）",newyear0:"新春特別運行"};
 const SCENE_IMG={};let CER_N=4;
 let SVGID=0;
 const BG={sky:["#8CCDF0","#E6F5FD","#7CC26B"],sea:["#9BD3F2","#E3F3FC","#2F7FB8"],night:["#1B2440","#3B3F70","#283055"],snow:["#C9DDEA","#F2F8FB","#FFFFFF"],
@@ -1829,7 +1876,23 @@ const NEW_WINTER=()=>{const I=GK.ink;let s=`${gkRays(160,40,18,"#D7E2EA","#F2F5F
   <circle cx="-5" cy="-30" r="2" fill="${I}"/><circle cx="5" cy="-30" r="2" fill="${I}"/><path d="M0 -26 L8 -24 L0 -22Z" fill="${GK.yl}"/><circle cy="-4" r="2" fill="${I}"/><circle cy="6" r="2" fill="${I}"/></g>
  ${[[30,30],[90,20],[130,90],[210,24],[300,40],[60,120],[190,100],[310,96],[110,50],[240,70]].map(([x,y])=>`<g transform="translate(${x} ${y})" stroke="${I}" stroke-width="1.2" fill="#FFFFFF"><circle r="3.5"/></g>`).join("")}`;
  return s+gkOnoma(12,166,"シンシン",28,-6,GK.bl)};
+function NY_ART(onoma){const I=GK.ink;return `${gkRays(160,126,22,"#FBD9B0",GK.cr)}<rect width="320" height="180" fill="url(#ht##ID##)" opacity=".08"/>
+<circle cx="160" cy="126" r="50" fill="${GK.rd}" stroke="${I}" stroke-width="4"/><path d="M128 96 Q140 84 156 82" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+<rect x="-4" y="126" width="328" height="58" fill="${GK.bl}"/><path d="M-4 126 H324" stroke="${I}" stroke-width="4"/>
+<g fill="${GK.rd}" opacity=".85"><rect x="122" y="136" width="76" height="5" rx="2"/><rect x="134" y="148" width="52" height="5" rx="2"/><rect x="144" y="160" width="32" height="4" rx="2"/></g>
+<path d="M0 144 q20 -7 40 0 t40 0 M220 156 q20 -7 40 0 t40 0 M10 168 q20 -7 40 0 t40 0" fill="none" stroke="#fff" stroke-width="3" opacity=".55"/>
+<g stroke="${I}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M44 66 L42 140 L58 140 L58 54Z" fill="#5FAE5A"/><path d="M42 66 L58 54" fill="none"/><ellipse cx="50" cy="60" rx="7" ry="3" transform="rotate(-37 50 60)" fill="#CFE8B8"/>
+<path d="M60 42 L58 140 L76 140 L76 28Z" fill="#5FAE5A"/><ellipse cx="68" cy="35" rx="8" ry="3" transform="rotate(-40 68 35)" fill="#CFE8B8"/>
+<path d="M78 78 L76 140 L92 140 L92 68Z" fill="#5FAE5A"/><ellipse cx="85" cy="73" rx="7" ry="3" transform="rotate(-35 85 73)" fill="#CFE8B8"/>
+<path d="M30 118 Q36 100 52 106 Q60 94 70 104 Q82 92 92 104 Q106 100 106 118 Z" fill="${GK.gr}"/>
+<path d="M30 132 L106 132 L100 178 L36 178Z" fill="#C9A26A"/><path d="M32 146 L104 146 M34 160 L102 160" fill="none"/></g>
+<g fill="${GK.rd}" stroke="${I}" stroke-width="1.5"><circle cx="38" cy="112" r="4"/><circle cx="45" cy="108" r="4"/><circle cx="40" cy="104" r="4"/></g>
+<g transform="rotate(8 262 108)" stroke="${I}" stroke-width="3.5" stroke-linejoin="round"><rect x="236" y="64" width="52" height="88" rx="4" fill="#FFF8E6"/><path d="M236 64 L262 82 L288 64" fill="none"/>
+<rect x="236" y="98" width="52" height="9" fill="${GK.rd}" stroke-width="2.5"/><circle cx="262" cy="102" r="9" fill="${GK.yl}"/><path d="M252 112 Q262 124 272 112" fill="none" stroke="${GK.rd}" stroke-width="3"/></g>
+${onoma?gkOnoma(118,46,"謹賀新年",34,-6,GK.rd):""}`}
 const GK_SCENES={
+ newyear:()=>NY_ART(true),newyear0:()=>NY_ART(false),
  s_spring:()=>NEW_SPRING(),s_summer:()=>NEW_SUMMER(),s_autumn:()=>NEW_AUTUMN(),s_winter:()=>NEW_WINTER(),
  title:()=>`<rect width="320" height="180" fill="${GK.cr}"/>${gkSpeed(160,98,90,30,GK.ink,11)}
 <path d="M0 150 H320 V180 H0Z" fill="${GK.ink}"/><path d="M110 180 L150 112 L170 112 L210 180Z" fill="#6E5D44" stroke="${GK.ink}" stroke-width="3"/>
@@ -1866,8 +1929,84 @@ function GK_TANUKI(cx,cy,s){const I=GK.ink;return `<g transform="translate(${cx}
 <circle cx="136" cy="94" r="6" fill="#FFF7B0"/><circle cx="184" cy="94" r="6" fill="#FFF7B0"/><circle cx="137" cy="93" r="2" fill="${I}"/><circle cx="183" cy="93" r="2" fill="${I}"/>
 <ellipse cx="160" cy="118" rx="9" ry="6" fill="${I}"/><path d="M146 134 Q160 128 174 134" fill="none" stroke="${I}" stroke-width="3"/>
 <path d="M226 58 q8 10 0 18 q-8 -8 0 -18Z" fill="#9FD0E8" stroke="${I}" stroke-width="2"/></g>`}
+// 目的地ルーレット：24の目、回転中は残像でぶらす。中心は動輪
+const RW_COLS=[GK.rd,"#FFF8E6",GK.bl,GK.yl,GK.gr,"#FFF8E6"];
+function rwSegs(r,n){let s="";for(let i=0;i<n;i++){const a1=i*2*Math.PI/n-Math.PI/2,a2=a1+2*Math.PI/n;
+ s+=`<path d="M0 0 L${(r*Math.cos(a1)).toFixed(1)} ${(r*Math.sin(a1)).toFixed(1)} A${r} ${r} 0 0 1 ${(r*Math.cos(a2)).toFixed(1)} ${(r*Math.sin(a2)).toFixed(1)}Z" fill="${RW_COLS[i%RW_COLS.length]}"/>`}return s}
+function rwHub(){const I=GK.ink;let sp="";for(let i=0;i<10;i++){const a=i*Math.PI/5;sp+=`<path d="M0 0 L${(13*Math.cos(a)).toFixed(1)} ${(13*Math.sin(a)).toFixed(1)}" stroke="#FFF8E6" stroke-width="2.4"/>`}
+ return `<circle r="17" fill="${I}"/><circle r="14" fill="${GK.rd}" stroke="${I}" stroke-width="1.5"/>${sp}<path d="M-12 6 A13 13 0 0 0 12 6 L7 3 A8 8 0 0 1 -7 3Z" fill="${I}"/><circle r="4.5" fill="#FFF8E6" stroke="${I}" stroke-width="2"/>`}
+function rwWheel(cx,cy,r,spin,id){const N=24,I=GK.ink,P=(q,a)=>`${(q*Math.cos(a)).toFixed(1)} ${(q*Math.sin(a)).toFixed(1)}`;let rim=`<circle r="${r+7}" fill="${I}"/>`;
+ for(let i=0;i<N;i++)rim+=`<circle cx="${((r+3.5)*Math.cos(i*2*Math.PI/N-Math.PI/2)).toFixed(1)}" cy="${((r+3.5)*Math.sin(i*2*Math.PI/N-Math.PI/2)).toFixed(1)}" r="1.5" fill="#FFF8E6"/>`;
+ let body,arcs="";
+ if(spin){let g="";for(let k=0;k<9;k++)g+=`<g transform="rotate(${(k*15/9).toFixed(2)})">${rwSegs(r,N)}</g>`;
+  body=`<g filter="url(#rb${id})">${g}</g>`+[[r*.82,-40,70],[r*.62,130,60],[r*.45,250,50]].map(([q,st,len])=>`<path d="M${P(q,st*Math.PI/180)} A${q} ${q} 0 0 1 ${P(q,(st+len)*Math.PI/180)}" fill="none" stroke="#FFF8E6" stroke-width="3" stroke-linecap="round" opacity=".8"/>`).join("");
+  // concentric motion arcs around the rim: thick head, thinning tail (clockwise)
+  [[r+13,-150,120,4.5],[r+13,30,120,4.5],[r+20,-95,85,3],[r+20,85,85,3],[r+27,-40,60,2],[r+27,140,60,2]].forEach(([q,st,len,w])=>{for(let k=0;k<4;k++){const s0=st+len*k/4,s1=st+len*(k+1)/4+1;
+   arcs+=`<path d="M${P(q,s0*Math.PI/180)} A${q} ${q} 0 0 1 ${P(q,s1*Math.PI/180)}" fill="none" stroke="${I}" stroke-width="${(w*(.35+.65*(k+1)/4)).toFixed(2)}" stroke-linecap="round" opacity="${(.35+.65*(k+1)/4).toFixed(2)}"/>`}})}
+ else{body=rwSegs(r,N);for(let i=0;i<N;i++)body+=`<path d="M0 0 L${P(r,i*2*Math.PI/N-Math.PI/2)}" stroke="${I}" stroke-width="1.4"/>`}
+ const ptr=`<path d="M-11 ${-r-20} H11 L0 ${-r+6}Z" fill="${GK.rd}" stroke="${I}" stroke-width="3" stroke-linejoin="round"/><circle cy="${-r-20}" r="4" fill="${I}"/>`;
+ return `<g transform="translate(${cx},${cy})"><g class="rw-spin">${arcs}${rim}${body}<circle r="${r}" fill="none" stroke="${I}" stroke-width="3"/>${rwHub()}</g>${ptr}</g>`}
+GK_SCENES.roulette=()=>`${gkRays(160,96,18,"#F2B47A","#FBE3C4")}${gkSpeed(160,96,40,90,GK.ink,17,.25)}<filter id="rb##ID##" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.3"/></filter>${rwWheel(160,96,56,true,"##ID##")}${gkOnoma(10,44,"ギュイーン",26,-8,GK.yl)}`;
+GK_SCENES.roulstop=()=>`${gkRays(160,96,18,"#F2B47A","#FBE3C4")}${rwWheel(160,96,56,false,"##ID##")}${gkOnoma(14,46,"ピタッ！",30,-8,GK.rd)}`;
+SCENES.roulstop=SCENES.roulette;
+// 福だぬき：たかり狸と同じ顔が改心した姿。信楽焼の笠、つぶらな瞳、小判
+function GK_FUKU(cx,cy,s){const I=GK.ink;return `<g transform="translate(${cx},${cy}) scale(${s}) translate(-160,-98)"><g stroke="${I}" stroke-width="4" stroke-linejoin="round">
+<path d="M100 60 L112 30 L134 52Z" fill="#7A5236"/><path d="M220 60 L208 30 L186 52Z" fill="#7A5236"/><path d="M96 96 Q96 44 160 42 Q224 44 224 96 Q224 150 160 154 Q96 150 96 96Z" fill="#A8774D"/>
+<path d="M114 96 Q122 78 146 88 Q148 106 128 108 Q112 106 114 96Z" fill="${I}"/><path d="M206 96 Q198 78 174 88 Q172 106 192 108 Q208 106 206 96Z" fill="${I}"/>
+<path d="M130 120 Q160 104 190 120 Q186 146 160 148 Q134 146 130 120Z" fill="#F1E4CC"/></g>
+${[131,189].map(x=>`<circle cx="${x}" cy="97" r="9" fill="#FFF8E6"/><circle cx="${x}" cy="98" r="7" fill="${I}"/><circle cx="${x-2.6}" cy="94.8" r="2.6" fill="#fff"/><circle cx="${x+2.4}" cy="101" r="1.1" fill="#fff"/>`).join("")}
+<path d="M118 78 Q128 72 140 76" fill="none" stroke="${I}" stroke-width="4" stroke-linecap="round"/><path d="M202 78 Q192 72 180 76" fill="none" stroke="${I}" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="114" cy="122" rx="10" ry="6" fill="#F08A7A" opacity=".85"/><ellipse cx="206" cy="122" rx="10" ry="6" fill="#F08A7A" opacity=".85"/>
+<ellipse cx="160" cy="117" rx="9" ry="6" fill="${I}"/><path d="M144 128 Q160 150 176 128 Z" fill="#B8322A" stroke="${I}" stroke-width="3" stroke-linejoin="round"/><path d="M152 138 Q160 134 168 138 Q164 144 160 144 Q156 144 152 138Z" fill="#F08A7A"/>
+<g transform="rotate(-9 160 44)"><path d="M84 52 Q160 -6 236 52 Q160 64 84 52Z" fill="#D9B26A" stroke="${I}" stroke-width="4" stroke-linejoin="round"/>
+${[-48,-26,-8,10,28,50].map(dx=>`<path d="M160 16 L${160+dx*1.4} 55" stroke="${I}" stroke-width="1.6" opacity=".55"/>`).join("")}
+<path d="M98 50 Q160 60 222 50" fill="none" stroke="${GK.rd}" stroke-width="4"/><circle cx="160" cy="16" r="5" fill="${GK.rd}" stroke="${I}" stroke-width="2.5"/></g></g>`}
+function gkKoban(x,y,s,rot){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><ellipse rx="13" ry="19" fill="${GK.yl}" stroke="${GK.ink}" stroke-width="2.5"/><ellipse rx="8" ry="13" fill="none" stroke="#FFF3C4" stroke-width="1.6"/><path d="M-5 -4 H5 M-5 2 H5" stroke="${GK.ink}" stroke-width="1.6"/></g>`}
+function gkSpark(x,y,s){return `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -14 L3 -3 L14 0 L3 3 L0 14 L-3 3 L-14 0 L-3 -3Z" fill="#FFF8E6" stroke="${GK.ink}" stroke-width="2" stroke-linejoin="round"/>`}
+GK_SCENES.fuku=()=>`${gkRays(160,96,20,"#F2C443","#FFF4DC")}${gkSpeed(160,96,40,70,"#B07A00",23,.35)}${GK_FUKU(160,104,1.05)}${gkKoban(48,128,1,-18)}${gkKoban(276,124,.9,16)}${gkKoban(262,64,.6,8)}${gkSpark(70,76,1)}${gkSpark(250,40,.8)}${gkSpark(36,92,.55)}${gkOnoma(12,48,"福！",34,-8,GK.rd)}${gkOnoma(228,172,"ニコニコ",22,-4,GK.rd)}`;
+// イタズラ狸（たかり狸のいたずら）：ゴゴゴの狸と同じ頭、黄色いニヤリ半目で陽気に。場面ごとに小道具を替える
+function GK_ITA(cx,cy,s,o,rot=0){const I=GK.ink,Y="#FFF7B0",mir=d=>d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g,(m,x,y)=>`${320-x} ${y}`);
+ const arc=d=>`<path d="${d}" fill="none" stroke="${Y}" stroke-width="3.2" stroke-linecap="round"/>`,eyeL="M129 92 L143 95 Q143 102 136 102 Q129 102 129 92Z";
+ const openL=`<path d="${eyeL}" fill="${Y}"/><circle cx="137" cy="98" r="2.3" fill="${I}"/>`,openR=`<path d="${mir(eyeL)}" fill="${Y}"/><circle cx="185" cy="98" r="2.3" fill="${I}"/>`;
+ const H="M129 97 Q136 90 143 97",Z="M129 94 Q136 99 143 94";
+ const ex={wink:openL+arc(mir(H)),happy:arc(H)+arc(mir(H)),sleep:arc(Z)+arc(mir(Z)),open:openL+openR}[o.eyes];
+ const br=o.brow==="flat"?`<path d="M118 76 Q130 73 142 76" fill="none" stroke="${I}" stroke-width="4" stroke-linecap="round"/><path d="M202 76 Q190 73 178 76" fill="none" stroke="${I}" stroke-width="4" stroke-linecap="round"/>`
+  :`<path d="M116 72 Q128 62 142 70" fill="none" stroke="${I}" stroke-width="5" stroke-linecap="round"/><path d="M204 72 Q192 62 178 70" fill="none" stroke="${I}" stroke-width="5" stroke-linecap="round"/>`;
+ const om=`<path d="M144 130 Q152 139 160 130 Q168 139 176 130" fill="none" stroke="${I}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const mo={omega:om,
+  tongue:`<path d="M144 129 Q152 138 160 129 Q168 138 176 129" fill="none" stroke="${I}" stroke-width="3.2" stroke-linecap="round"/><path d="M162 133 Q164 146 171 146 Q177 144 174 133Z" fill="#F08A7A" stroke="${I}" stroke-width="2.5" stroke-linejoin="round"/><path d="M168 136 L169 142" stroke="#C8584A" stroke-width="1.5"/>`,
+  open:`<path d="M143 127 Q160 152 177 127 Z" fill="#B8322A" stroke="${I}" stroke-width="3" stroke-linejoin="round"/><path d="M151 138 Q160 133 169 138 Q165 145 160 145 Q155 145 151 138Z" fill="#F08A7A"/>`,
+  small:`<ellipse cx="160" cy="134" rx="4" ry="3" fill="${I}"/>`,none:""}[o.mouth];
+ const bl=o.blush?`<ellipse cx="112" cy="123" rx="11" ry="6.5" fill="#F08A7A" opacity="${o.blush}"/><ellipse cx="208" cy="123" rx="11" ry="6.5" fill="#F08A7A" opacity="${o.blush}"/>`:"";
+ return `<g transform="translate(${cx},${cy}) rotate(${rot}) scale(${s}) translate(-160,-98)"><g stroke="${I}" stroke-width="4" stroke-linejoin="round">
+<path d="M100 60 L112 30 L134 52Z" fill="#7A5236"/><path d="M220 60 L208 30 L186 52Z" fill="#7A5236"/><path d="M96 96 Q96 44 160 42 Q224 44 224 96 Q224 150 160 154 Q96 150 96 96Z" fill="#9A6B45"/>
+<path d="M112 92 Q124 70 150 84 Q150 108 128 110 Q110 108 112 92Z" fill="${I}"/><path d="M208 92 Q196 70 170 84 Q170 108 192 110 Q210 108 208 92Z" fill="${I}"/>
+<path d="M130 120 Q160 104 190 120 Q186 146 160 148 Q134 146 130 120Z" fill="#F1E4CC"/></g>
+${br}${ex}${bl}<ellipse cx="160" cy="118" rx="9" ry="6" fill="${I}"/><ellipse cx="157" cy="116" rx="2.6" ry="1.6" fill="#fff" opacity=".7"/>${mo}${o.extra||""}</g>`}
+(()=>{const I=GK.ink,T=GK_ITA,on=gkOnoma;
+ const bg=(id,c="#4A3A63",d="#3B2F4F")=>`<rect width="320" height="180" fill="${c}"/>${gkSpeed(160,96,60,64,d,id,.9)}`;
+ const tokkuri=(x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" stroke="${I}" stroke-width="3" stroke-linejoin="round"><path d="M-6 -34 L6 -34 L5 -22 Q22 -10 20 12 Q18 30 0 30 Q-18 30 -20 12 Q-22 -10 -5 -22Z" fill="#F4EAD2"/><path d="M-19 0 Q0 6 19 0 L20 8 Q0 14 -20 8Z" fill="${GK.bl}" stroke-width="2"/><rect x="-7" y="-38" width="14" height="6" rx="2" fill="${GK.rd}"/></g>`;
+ const choko=(x,y,s,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" stroke="${I}" stroke-width="2.5" stroke-linejoin="round"><path d="M-12 -6 L12 -6 L8 8 L-8 8Z" fill="#F4EAD2"/><ellipse cx="0" cy="-6" rx="12" ry="3.5" fill="#E8B24A"/></g>`;
+ const hachimaki=`<path d="M98 70 Q160 50 222 70 L221 82 Q160 62 99 82Z" fill="#FFF8E6" stroke="${I}" stroke-width="3" stroke-linejoin="round"/>${[112,134,156,178,200].map(x=>`<path d="M${x} ${x<160?72-(x-98)*.15:60+(x-160)*.15} l8 10" stroke="${GK.rd}" stroke-width="3"/>`).join("")}<path d="M222 72 Q238 62 244 52 M222 76 Q242 76 250 68" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round"/><path d="M222 72 Q238 62 244 52 M222 76 Q242 76 250 68" fill="none" stroke="#FFF8E6" stroke-width="3" stroke-linecap="round"/>`;
+ const lantern=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="${I}" stroke-width="2.5"><path d="M0 -30 V-22"/><rect x="-8" y="-24" width="16" height="5" fill="${I}"/><ellipse cx="0" cy="0" rx="16" ry="20" fill="${GK.rd}"/><path d="M-15 -8 H15 M-16 0 H16 M-15 8 H15" stroke-width="1.4" opacity=".6"/><rect x="-8" y="18" width="16" height="5" fill="${I}"/></g>`;
+ const card=(x,y,s,r,bite)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" stroke="${I}" stroke-width="2.6" stroke-linejoin="round"><path d="${bite?"M-14 -22 H14 V14 L9 19 L4 14 L-1 19 L-6 14 L-11 19 L-14 15Z":"M-14 -22 H14 V22 H-14Z"}" fill="#FFF8E6"/><rect x="-14" y="-22" width="28" height="9" fill="${GK.bl}"/><path d="M-8 -4 H8 M-8 3 H5" stroke-width="1.6"/></g>`;
+ const bubble=`<circle cx="178" cy="122" r="15" fill="#BFE3F2" fill-opacity=".75" stroke="${I}" stroke-width="2.5"/><path d="M170 115 Q173 111 178 110" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
+ const fig=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="${I}" stroke-width="2.4" stroke-linejoin="round"><ellipse cx="0" cy="4" rx="15" ry="16" fill="#A0643C"/><ellipse cx="0" cy="8" rx="9" ry="10" fill="#E9D2A8"/><circle cx="0" cy="-17" r="11" fill="#A0643C"/><ellipse cx="-4.5" cy="-17" rx="3.5" ry="3" fill="${I}" stroke="none"/><ellipse cx="4.5" cy="-17" rx="3.5" ry="3" fill="${I}" stroke="none"/><circle cx="-4" cy="-17.5" r="1.1" fill="#fff" stroke="none"/><circle cx="5" cy="-17.5" r="1.1" fill="#fff" stroke="none"/><path d="M-16 -24 Q0 -42 16 -24 Q0 -20 -16 -24Z" fill="#D9B26A"/><path d="M-18 20 H18" stroke-width="3"/></g>`;
+ const sign=(x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" stroke="${I}" stroke-width="3" stroke-linejoin="round"><rect x="-3" y="0" width="6" height="56" fill="#B07A44"/><rect x="-30" y="-36" width="60" height="40" rx="3" fill="#F4EAD2"/><text x="0" y="-7" text-anchor="middle" font-family="'Dela Gothic One','Noto Sans CJK JP',sans-serif" font-size="22" fill="${GK.rd}" stroke="none">半値</text></g>`;
+ const fly=(x,y,dx,dy)=>`<path d="M${x} ${y} l${dx} ${dy}" stroke="#FFF8E6" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>`;
+ const note=(x,y)=>`<g fill="#F2C443" stroke="${I}" stroke-width="2"><ellipse cx="${x}" cy="${y}" rx="5.5" ry="4.2"/><path d="M${x+5} ${y} V${y-20} L${x+14} ${y-16}" fill="none" stroke-width="2.6"/></g>`;
+ const moon=`<path d="M276 26 A16 16 0 1 0 292 50 A12 12 0 1 1 276 26Z" fill="#F2E3A6" stroke="${I}" stroke-width="2.5"/>${[[40,30],[86,18],[230,20],[300,92],[22,80]].map(([x,y])=>gkSpark(x,y,.4)).join("")}`;
+ Object.assign(GK_SCENES,{
+  mischief:()=>`${bg(61)}${T(160,98,1,{eyes:"wink",mouth:"tongue",blush:.5})}${on(10,46,"シシシ",30,-10,"#F2C443")}${on(236,172,"イタズラ",22,-4,"#E9D9F7")}`,
+  mis_nap:()=>`<rect width="320" height="180" fill="#2F2645"/>${moon}${T(150,102,.95,{eyes:"sleep",brow:"flat",mouth:"small",blush:.35,extra:bubble},-10)}${on(214,74,"Z",22,-8,"#E9D9F7")}${on(232,56,"Z",17,-8,"#E9D9F7")}${on(246,42,"z",13,-8,"#E9D9F7")}${on(10,170,"グーグー",26,-6,"#E9D9F7")}`,
+  mis_party:()=>`${bg(62,"#5A3E5E","#432C46")}${lantern(30,38,.9)}${lantern(292,38,.9)}${T(150,102,.95,{eyes:"happy",mouth:"open",blush:.95,extra:hachimaki})}${tokkuri(258,120,1,16)}${choko(56,140,1.3,-14)}${note(70,92)}${note(240,66)}${on(84,174,"ドンチャン",26,-4,"#F2C443")}`,
+  mis_card:()=>`${bg(63)}${T(160,96,.98,{eyes:"happy",mouth:"none",blush:.7,extra:card(160,140,1.05,-8,true)+`<path d="M108 126 q-6 4 -2 10 M212 126 q6 4 2 10" fill="none" stroke="${I}" stroke-width="3" stroke-linecap="round"/>`})}${card(46,128,.9,-22,false)}${card(274,124,.85,18,false)}${on(10,46,"モグモグ",28,-10,"#F2C443")}`,
+  mis_sell:()=>`${bg(64)}${T(130,100,.92,{eyes:"wink",mouth:"tongue",blush:.5})}${sign(252,92,1.05,8)}${gkKoban(214,150,.7,-20)}${gkKoban(296,150,.65,18)}${on(10,46,"テヘッ",30,-10,"#F2C443")}${on(10,172,"売っちゃった",20,-4,"#E9D9F7")}`,
+  mis_figs:()=>`${bg(65)}${T(104,98,.86,{eyes:"open",mouth:"omega",blush:.6})}${[[214,92,.9],[254,92,.9],[294,92,.9],[198,146,1],[240,146,1],[282,146,1]].map(([x,y,s])=>fig(x,y,s)).join("")}${on(10,46,"ズラーッ",28,-10,"#F2C443")}`,
+  pass:()=>`${bg(66)}${T(196,100,.86,{eyes:"wink",mouth:"omega",blush:.5},14)}<g stroke="${I}" stroke-width="4" stroke-linejoin="round"><path d="M44 104 H100 V88 L130 112 L100 136 V120 H44Z" fill="#F2C443"/></g>${fly(114,62,-16,-6)}${fly(118,160,-16,6)}${on(12,46,"ホイッ",32,-10,"#F2C443")}`});
+ ["mis_nap","mis_party","mis_card","mis_sell","mis_figs"].forEach(k=>SCENES[k]=SCENES.mischief)})();
 function sceneSVG(key){const[bg,fn]=SCENES[key]||SCENES.move;const id=++SVGID;const head=`<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${SCENE_KEYS[key]||""}" preserveAspectRatio="xMidYMid slice"><defs>${gkDefs(id)}</defs>`;
-  if(GK_SCENES[key])return head+GK_SCENES[key]().replace(/##ID##/g,id)+seasonOverlay()+"</svg>";
+  if(GK_SCENES[key])return head+GK_SCENES[key]().replace(/##ID##/g,id)+(/^newyear/.test(key)?"":seasonOverlay())+"</svg>";
   const o=GK_ONOMA[key];return head+gkBg(bg,id)+`<g class="gkc">${gkInk(fn())}</g>`+(o?gkOnoma(o[1],o[2],o[0],o[3],o[4],o[5]):"")+seasonOverlay()+"</svg>"}
 function artHTML(key){return SCENE_IMG[key]?`<img src="${SCENE_IMG[key]}" alt="${SCENE_KEYS[key]||""}">`:sceneSVG(key)}
 const sceneHTML=key=>`<div class="scene-pic">${artHTML(key)}</div>`;
@@ -1927,7 +2066,7 @@ async function econModal(key,title,desc,rows,extra){rows.forEach(r=>{r.p.money+=
   await modal(`${sceneHTML(key)}<h2>${esc(title)}</h2><p>${esc(desc)}</p>${rows.length?`<table><tr><th>オーナー</th><th>影響</th></tr>${rows.map(r=>`<tr><td>${esc(r.p.name)}</td><td style="color:${r.a<0?"var(--minus)":"var(--accent)"}">${r.a>0?"＋":"−"}${yen(Math.abs(r.a))}</td></tr>`).join("")}</table>`:`<p class="hint">${extra||"影響を受けるオーナーはいませんでした。"}</p>`}`,[["つづける",1,"primary"]])}
 async function monthEvents(){
   const se=SEASONS[S.month];if(se){const rows=payoutRows(se.fn);if(rows.length)await econModal("season",se.t,se.d,rows)}
-  if(Math.random()<ECON.newsChance){
+  if(GR()<ECON.newsChance){
     for(let tries=0;tries<4;tries++){const n=NEWS[rnd(0,NEWS.length-1)];
       if(n.rate){const was=S.rate;S.rate=Math.max(ECON.rateMin,Math.min(ECON.rateMax,S.rate+n.rate));if(S.rate===was)continue;
         log(`${n.t}。年利は${S.rate}%になりました。`);setScene("news",n.t,"board");Snd.sfx(n.rate>0?"minus":"plus");render();
@@ -1954,9 +2093,9 @@ async function yakuFanfare(p,y){const amt=r100((y.big?50000:y.small?15000:25000)
     <div class="reward"><p class="rw-h">ごほうび</p><p class="rw-n">祝い金</p><div class="big-money">＋${yen(amt)}</div><p class="rw-s">さらに決算のたびに、${esc(y.fx)}（役が続いている間）</p></div>`,[["つづける",1,"primary"]]);
   confetti(y.big?160:110);await pr}
 async function forceSellOf(p){const mb=monoSet(p.idx);await forceSellOf0(p);await monoLostCheck(p,mb)}
-async function forceSellOf0(p){const mine=ownedList(p.idx).sort((a,b)=>a[2]-b[2]);let sold=0;
-  while(p.money<0&&mine.length){const[s,k,v]=mine.shift();S.owners[s][k]=null;p.money+=v;sold++;log(`${p.name}が資金繰りのため${s}の「${P(s)[k][0]}」を売却。`)}
-  if(sold){render();await say(V(`おっと、お金が足りません……。${p.name}は資金繰りのため、物件を${sold}件手放しました。`,`${p.name}は資金繰りのため、物件を${sold}件売却しました。`),"minus")}}
+async function forceSellOf0(p){const mine=ownedList(p.idx).sort((a,b)=>a[2]-b[2]);const sold=[];
+  while(p.money<0&&mine.length){const[s,k,v]=mine.shift();S.owners[s][k]=null;p.money+=v;sold.push([s,P(s)[k][0]]);log(`${p.name}が資金繰りのため${s}の「${P(s)[k][0]}」を売却。`)}
+  if(sold.length){const nm=soldText(sold);render();await say(V(`おっと、お金が足りません……。${p.name}は資金繰りのため、${nm}を手放しました。`,`${p.name}は資金繰りのため、${nm}を売却しました。`),"minus")}}
 /* bank */
 function bankModal(){return new Promise(res=>{const p=cp(),i=S.cur,body=$("#modalBody");
   const draw=()=>{const lim=loanLimit(i),d=debtOf(p),room=Math.max(0,lim-d);
@@ -2021,9 +2160,105 @@ async function gameOver(){S.year=S.years;S.month=11;S.phase="over";snapshot("終
   if(rec&&rec.newAch.length){Snd.sfx("card");confetti(50);await modal(`${sceneHTML("correct")}<h2>新しい実績を獲得！</h2>${rec.newAch.map(a=>`<div class="ach got"><b>${a.n}</b><small>${a.d}</small></div>`).join("")}`,[["つづける",1,"primary"]])}
   if(!isFull())await modal(`<h2>無料版をお楽しみいただき、ありがとうございました</h2>${trialBox("3年間の旅、おつかれさまでした。長期戦の製品版では、さらにこんな楽しみが待っています。","製品版で待っている楽しみ")}`,[["つづける",1,"primary"]]);
   askReview(order);
-  for(;;){const r=await modal(summaryHTML(order,rec,awards),[["成績を見る",2],["タイトルへ",0],["もう一度あそぶ",1,"primary"]]);
+  for(;;){const r=await modal(summaryHTML(order,rec,awards),[["結果を画像に",3],["成績を見る",2],["タイトルへ",0],["もう一度あそぶ",1,"primary"]]);
+    if(r===3){await shareResult(order,awards);continue}
     if(r===2){await statsModal();continue}
     if(r===1)setup(S.mode);else showTitle();break}}
+/* ---------- 結果の画像（号外風の1枚。SNSに出せる） ---------- */
+function shareHead(x,order){const p=x.p,s=ST(p),nm=p.name+(/オーナー$/.test(p.name)?"":"オーナー"),n=order.length,Y=S.years,H=S.hist||[];
+  const top=order[0],gap=top.nw-x.nw,lead=n>1?x.nw-order[1].nw:0,noDebt=debtOf(p)===0&&s.maxDebt===0,mono=monoCount(x.i);
+  const led=H.some((h,k)=>k>=H.length/3&&k<H.length-1&&h.v[x.i]===Math.max(...h.v)&&h.v.filter(v=>v===h.v[x.i]).length===1);
+  const hd=(a,b)=>[`${nm}、${a}`,b];
+  if(x.rank===1){
+    if(s.wasLast)return hd("大逆転で鉄道王に","一時は最下位、そこから頂点へ");
+    if(n>1&&lead>0&&lead<=x.nw*.05)return hd("僅差で鉄道王に",`2位との差はわずか${yen(lead)}`);
+    if(n>1&&order[1].nw>0&&x.nw>=order[1].nw*2)return hd("独走で鉄道王に",`2位に${yen(lead)}の大差`);
+    if(noDebt&&Y>=5)return hd("無借金で鉄道王に",`借金ゼロのまま${Y}年を走り切る`);
+    if(s.yokaiTurns>=8)return hd("狸を振り切り鉄道王に",`取り憑かれること${s.yokaiTurns}か月、それでも頂点へ`);
+    if(mono>=3)return hd("独占経営で鉄道王に",`${mono}駅を独占して頂点へ`);
+    if(s.fuku>=1)return hd("福だぬきと鉄道王に","改心した狸が運を連れてきた");
+    if(s.arrivals>=Math.max(3,Y))return hd("俊足で鉄道王に",`目的地への一番乗りは${s.arrivals}回`);
+    return hd("鉄道王に",`${Y}年の旅を制す`)}
+  if(x.rank===n){
+    if(x.nw<0)return hd("まさかの債務超過","借金が資産を上回り、無念の幕切れ");
+    if(led)return hd("まさかの転落",`一時は首位、終わってみれば${n}位`);
+    if(s.yokaiTurns>=8)return hd("狸に好かれすぎた",`取り憑かれること${s.yokaiTurns}か月、無念の${n}位`);
+    if(s.bad>=3)return hd(`災難続きの${Y}年`,`災難カード${s.bad}回に泣いた${n}位`);
+    if(s.minus>=s.plus+4)return hd("赤マスに泣く",`赤マス${s.minus}回、相性が悪すぎた`);
+    if(gap>0&&x.nw>0&&n>2&&order[n-2].nw-x.nw<=x.nw*.05)return hd(`惜しくも${n}位`,`${n-1}位との差はわずか${yen(order[n-2].nw-x.nw)}`);
+    return hd(`無念の${n}位`,"次の旅で巻き返しへ")}
+  if(x.rank===2){
+    if(gap<=top.nw*.05)return hd("あと一歩で鉄道王",`首位との差はわずか${yen(gap)}`);
+    if(led)return hd("首位陥落で2位","一時は首位を走るも、最後に逆転を許す");
+    if(s.wasLast)return hd("最下位から2位へ","どん底から表彰台へ駆け上がる");
+    return hd("堂々の準優勝",`首位との差は${yen(gap)}`)}
+  if(s.wasLast)return hd(`最下位脱出、${x.rank}位`,"一時のどん底から意地を見せた");
+  if(noDebt&&Y>=5)return hd(`堅実経営で${x.rank}位`,"借金ゼロで走り切った");
+  return hd(`${x.rank}位で完走`,"表彰台は守り抜いた")}
+function shareArt(key){return new Promise(res=>{try{const de=document.documentElement,sk=de.dataset.season;delete de.dataset.season;let raw;try{raw=sceneSVG(key)}finally{if(sk)de.dataset.season=sk}const svg=raw.replace("<svg ",'<svg width="960" height="540" ');const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);setTimeout(()=>res(null),2500)}catch(e){res(null)}})}
+async function shareCanvas(order,awards,noArt){
+  const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+  const FD='"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif',FB='"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Meiryo",sans-serif';
+  try{await Promise.race([Promise.all([document.fonts.load(`40px ${FD}`,"号外鉄道王"),document.fonts.load(`700 40px ${FB}`,"総資産")]),new Promise(r=>setTimeout(r,1500))])}catch(e){}
+  const INK="#1E1C19",PAPER="#F6EEDB",RED="#C3302A",MUTE="#6B6253";let DW="";try{if(!document.fonts.check('40px "Dela Gothic One"',"号外"))DW="800"}catch(e){DW="800"}
+  const T=(s,x,y,size,o={})=>{let z=size;const w=o.f===FD?DW:(o.w||"");g.font=`${w} ${z}px ${o.f||FB}`;if(o.max)while(g.measureText(s).width>o.max&&z>12){z-=2;g.font=`${w} ${z}px ${o.f||FB}`}
+    g.fillStyle=o.c||INK;g.textAlign=o.a||"left";g.textBaseline=o.b||"alphabetic";g.fillText(s,x,y);return g.measureText(s).width};
+  const me=S.mode==="single"?(order.find(x=>!x.p.cpu)||order[0]):order[0],n=order.length;
+  g.fillStyle=PAPER;g.fillRect(0,0,W,H);
+  g.globalAlpha=.05;g.fillStyle=INK;for(let i=0;i<900;i++)g.fillRect((i*7919)%W,(i*104729)%H,2,2);g.globalAlpha=1;
+  g.strokeStyle=INK;g.lineWidth=6;g.strokeRect(27,27,W-54,H-54);g.lineWidth=2;g.strokeRect(39,39,W-78,H-78);
+  /* 題字 */
+  T("すごろく経済新聞",W/2,124,62,{f:FD,a:"center",max:600});
+  g.save();g.translate(140,100);g.rotate(-.12);g.fillStyle=RED;if(S.ny){g.fillRect(-76,-44,152,88);T("新春",0,-16,30,{f:FD,c:"#fff",a:"center",b:"middle"});T("特別号",0,22,34,{f:FD,c:"#fff",a:"center",b:"middle"})}else{g.fillRect(-66,-38,132,76);T("号外",0,4,48,{f:FD,c:"#fff",a:"center",b:"middle"})}g.restore();
+  g.lineWidth=2;g.strokeStyle=INK;g.strokeRect(868,80,142,46);T(MAP.name,939,104,25,{w:700,a:"center",b:"middle",max:130});
+  g.fillStyle=INK;g.fillRect(64,150,W-128,5);g.fillRect(64,160,W-128,2);
+  T(`全${S.years}年・${n}人のオーナーによる旅`,68,196,26,{w:700,c:MUTE});T("結果発表",W-68,196,26,{w:700,c:RED,a:"right"});
+  /* 見出し */
+  const[hl,sub]=shareHead(me,order);T(hl,W/2,296,96,{f:FD,a:"center",max:W-140});
+  g.fillStyle=INK;g.fillRect(64,322,W-128,54);T(sub,W/2,350,33,{w:700,c:PAPER,a:"center",b:"middle",max:W-170});
+  /* 絵（優勝はトロフィー、最下位は狸） */
+  const ax=64,ay=392,aw=W-128,ah=500;let art=null;
+  if(!noArt){const key=me.rank===1?"win":me.rank===n&&n>1?"yokai":"rank"+Math.min(me.rank,4);const cn=typeof CER_N!=="undefined"?CER_N:null;try{CER_N=me.rank}catch(e){}art=await shareArt(key);try{CER_N=cn}catch(e){}}
+  if(art){const sw=art.width,sh=sw*ah/aw,sy=Math.max(0,(art.height-sh)/2);g.drawImage(art,0,sy,sw,sh,ax,ay,aw,ah)}
+  else{g.fillStyle=me.rank===1?"#E2A72E":"#2B2A4C";g.fillRect(ax,ay,aw,ah);T(me.rank===1?"優勝":`${me.rank}位`,W/2,ay+ah/2,170,{f:FD,c:"#fff",a:"center",b:"middle"})}
+  g.strokeStyle=INK;g.lineWidth=5;g.strokeRect(ax,ay,aw,ah);
+  /* 総資産と称号 */
+  const by=904;T("総資産",68,by+28,25,{w:700,c:MUTE});
+  T((me.nw<0?"−":"")+yen(Math.abs(me.nw)),66,by+106,70,{f:FD,c:me.nw<0?RED:INK,max:560});
+  const tn=TITLES[me.p.title||0].n;g.font=`${DW} 28px ${FD}`;const tw=Math.min(250,g.measureText(tn).width)+92;g.fillStyle=RED;g.fillRect(170,by+2,tw,40);
+  T("称号",184,by+23,19,{w:700,c:"#F8D9C8",b:"middle"});T(tn,234,by+23,26,{f:FD,c:"#fff",b:"middle",max:250});
+  const awt=(awards[me.i]||[]).join("・");if(awt)T(awt,170+tw+12,by+23,21,{w:700,c:MUTE,b:"middle",max:640-170-tw-24});
+  /* 総資産の推移（小さく） */
+  const hist=S.hist||[],gx=660,gy=by,gw=352,gh=114;
+  g.fillStyle="#FFFBF0";g.fillRect(gx,gy,gw,gh);g.strokeStyle=INK;g.lineWidth=2;g.strokeRect(gx,gy,gw,gh);
+  if(hist.length>1){const all=hist.flatMap(h=>h.v);let mn=Math.min(0,...all),mx=Math.max(...all,1);if(mx===mn)mx=mn+1;
+    const X=i=>gx+12+(gw-30)*i/(hist.length-1),Y=v=>gy+gh-10-(gh-42)*(v-mn)/(mx-mn);
+    g.strokeStyle="#B9AE96";g.lineWidth=1.5;g.beginPath();g.moveTo(gx,Y(0));g.lineTo(gx+gw,Y(0));g.stroke();
+    const ids=order.map(x=>x.i).filter(i=>i!==me.i).concat(me.i);
+    ids.forEach(i=>{const on=i===me.i;g.strokeStyle=pcol(i);g.lineWidth=on?6:3;g.globalAlpha=on?1:.7;g.lineJoin="round";g.lineCap="round";g.beginPath();hist.forEach((h,k)=>k?g.lineTo(X(k),Y(h.v[i])):g.moveTo(X(k),Y(h.v[i])));g.stroke();g.globalAlpha=1;
+      const lx=X(hist.length-1),ly=Y(hist.at(-1).v[i]);g.fillStyle=pcol(i);g.beginPath();g.arc(lx,ly,on?8:5,0,7);g.fill();g.strokeStyle="#FFFBF0";g.lineWidth=2;g.stroke()})}
+  T("総資産の推移",gx+10,gy+22,18,{w:700,c:MUTE});
+  /* 順位表 */
+  const ty=1074,rh=n>3?40:46;g.fillStyle=INK;g.fillRect(64,ty-36,W-128,3);
+  order.forEach((x,k)=>{const y=ty+k*rh,on=x.i===me.i;if(on){g.fillStyle="#F1D9A6";g.fillRect(64,y-29,W-128,rh-3)}
+    T(`${x.rank}位`,84,y,27,{f:FD,c:x.rank===1?RED:INK});g.fillStyle=pcol(x.i);g.beginPath();g.arc(190,y-10,11,0,7);g.fill();
+    T(x.p.name,214,y,27,{w:700,max:300});T(TITLES[x.p.title||0].n,548,y,22,{w:700,c:MUTE,max:190});
+    T((x.nw<0?"−":"")+yen(Math.abs(x.nw)),W-84,y,27,{f:FD,a:"right",c:x.nw<0?RED:INK,max:260})});
+  /* 奥付 */
+  g.fillStyle=INK;g.fillRect(41,1222,W-82,87);g.fillStyle=RED;g.fillRect(41,1222,W-82,6);
+  T("大人の鉄道すごろく 東日本編",72,1270,38,{f:FD,c:PAPER,b:"middle",max:560});
+  T("App Storeで検索・3年分は無料",W-72,1254,25,{w:700,c:PAPER,a:"right",b:"middle"});T("#大人の鉄道すごろく",W-72,1290,23,{w:700,c:"#E8B95A",a:"right",b:"middle"});
+  if(art){try{c.toDataURL("image/png")}catch(e){return shareCanvas(order,awards,true)}}
+  return{c,me}}
+async function shareResult(order,awards){
+  const{c,me}=await shareCanvas(order,awards);const url=c.toDataURL("image/png");
+  const blob=await new Promise(r=>c.toBlob(r,"image/png"));const file=blob&&typeof File==="function"?new File([blob],"otonarail-result.png",{type:"image/png"}):null;
+  const text=`「大人の鉄道すごろく 東日本編」${S.years}年の旅、${me.rank}位でした。 #大人の鉄道すごろく`;
+  const can=!!(file&&navigator.canShare&&navigator.canShare({files:[file]})),native=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+  const btns=[["もどる",1]];
+  if(can)btns.push(["共有する",0,"primary",async()=>{try{await navigator.share({files:[file],text})}catch(e){}return false}]);
+  else if(!native)btns.push(["画像を保存",0,"primary",()=>{const a=document.createElement("a");a.href=url;a.download="otonarail-result.png";document.body.appendChild(a);a.click();a.remove();return false}]);
+  await modal(`<h2>結果を画像にしました</h2><p class="hint" style="margin-top:0">${can?"「共有する」から、SNSやメッセージに送れます。":native?"画像を長押しすると、保存や共有ができます。":"「画像を保存」で保存して、SNSに投稿できます。"}</p><img src="${url}" alt="${esc(text)}" style="display:block;width:100%;max-width:420px;margin:0 auto;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.25);-webkit-touch-callout:default;user-select:auto">`,btns)}
 function summaryHTML(order,rec,awards){
   const note=S.mode==="single"?(rec?`<p class="hint">記録を更新しました。通算 ${REC.games}戦 ${REC.wins}勝${rec.bestUp?"・<b>自己ベストの総資産を更新！</b>":""}</p>`:""):`<p class="hint">みんなで遊ぶモードのため、記録は残りません。</p>`;
   return `<h2>最終結果</h2><p>${MAP.name}・${S.years}年間</p><table><tr><th>順位</th><th>オーナー</th><th>総資産</th></tr>${order.map(x=>`<tr><td>${x.rank}位</td><td><span class="dot" style="background:${pcol(x.i)};display:inline-block;vertical-align:middle;margin-right:6px"></span>${esc(x.p.name)}　${ttlTag(x.p)}<br><small style="color:var(--muted)">${awards[x.i].join("・")}</small></td><td style="${x.nw<0?"color:var(--minus)":""}">${x.nw<0?"−":""}${yen(Math.abs(x.nw))}</td></tr>`).join("")}</table>${note}${isFull()?"":`<div class="trial"><p class="trial-h">5・10・20年の長期戦は製品版で</p><p>時代の大波、福だぬき、役と業界トップ、200億円の「伝説のオーナー」までのやり込みが待っています。</p>${IAP()?buyHTML():webStoreHTML()}</div>`}`}
@@ -2084,8 +2319,8 @@ function eraMult(st,cat){let m=1;const d=S.eraDmg;if(d&&d.sts.includes(st)){if(S
 async function eraTurn(){if(S.year<5||S.years<5)return;
   if(S.bubble&&S.year>=S.bubble){S.bubble=0;S.slump={until:absM()+12,t:"バブル崩壊後の不況",hl:"バブル崩壊、景気冷え込む",d:"好景気で上がった物件の評価額が、大きく下がりました。"};eraMark("crash");S.eraN=(S.eraN||0)+1;scalePrices(allSts(),.6);log("バブル崩壊！物件の評価額が4割下がった。");
     Snd.sfx("sad");setScene("crash","バブル崩壊",'board');await modal(`${sceneHTML("crash")}<div class="cer-rank r4 arr">時代の大波</div><h2 class="cer-name">バブル崩壊</h2><p>宴は終わりました。すべての物件の評価額が4割下がりました。物件を多く持つオーナーほど痛手です。</p>`,[["つづける",1,"primary"]]);S.lastEra=S.year;return}
-  if(S.lastEra&&S.year-S.lastEra<3)return;if(Math.random()>.32)return;
-  const pool=ERA_EVENTS.filter(e=>!(e.id==="bubble"&&S.bubble));let r=Math.random()*pool.reduce((a,e)=>a+e.w,0),ev=pool[0];for(const e of pool){r-=e.w;if(r<0){ev=e;break}}
+  if(S.lastEra&&S.year-S.lastEra<3)return;if(GR()>.32)return;
+  const pool=ERA_EVENTS.filter(e=>!(e.id==="bubble"&&S.bubble));let r=GR()*pool.reduce((a,e)=>a+e.w,0),ev=pool[0];for(const e of pool){r-=e.w;if(r<0){ev=e;break}}
   let extra="";
   if(ev.region){const g=regionAround();
     if(ev.boomPrice){scalePrices(g.sts,1.4);extra=`対象：${g.center}駅の周辺（${g.sts.join("・")}）`;if(ev.id==="shinkansen"){S.shin=1;extra+="<br>この先、カードマスやカード売り場に「新幹線カード」（サイコロ2個の目の倍だけ進む）が登場します。"}}
@@ -2118,7 +2353,7 @@ function ladderHTML(t){return `<div class="ladder">${TITLES.map((x,k)=>`<span cl
 async function checkTitles(){for(const p of S.players){const old=p.title||0,t=titleOf(netWorth(p.idx));if(t<=old)continue;p.title=t;const T=TITLES[t],nx=TITLES[t+1];
     const bonus=r100(3000*yf())*(t-old);p.money+=bonus;gain(p,bonus);
     log(`${p.name}の称号が「${T.n}」に上がった！昇格ボーナス${yen(bonus)}。`);render();
-    if(p.cpu)continue;
+    if(p.cpu){Snd.sfx("card");await say(`${p.name}の称号が「${T.n}」に上がりました。昇格ボーナス${yen(bonus)}${t-old>1?`（${t-old}段階分）`:""}を受け取ります。`,"promote","board");continue}
     Snd.sfx("arrive");setScene("promote",`${p.name}が「${T.n}」に昇格！`);
     const msg=(TITLE_MSG[t]?TITLE_MSG[t]+"<br>":"")+`総資産が${yen(T.min)}を超えました。`+(nx?`次の「${nx.n}」は総資産${yen(nx.min)}からです。`:"これ以上の称号はありません。名実ともに頂点です！");
     const pr=modal(`${sceneHTML("promote")}<div class="cer-rank r1 arr">${t>=TOP_TITLE?"特別な称号に到達！":"称号が上がった！"}</div><h2 class="cer-name"><span class="dot" style="background:${pcol(p.idx)}"></span>${esc(p.name)}は「${T.n}」に</h2><div class="reward"><p class="rw-h">ごほうび</p><p class="rw-n">昇格ボーナス（賞金）${t-old>1?`×${t-old}段階分`:""}</p><div class="big-money">＋${yen(bonus)}</div><p class="rw-s">所持金　${yen(p.money-bonus)} → <b>${yen(p.money)}</b></p></div><p>${msg}</p>${ladderHTML(t)}`,[["つづける",1,"primary"]]);
@@ -2272,7 +2507,7 @@ function renderAction(){const a=$("#action"),p=cp();const d=distTo(S.dest)[p.pos
     <button class="btn" data-act="bank" style="width:100%;margin-top:8px">銀行（借入 ${yen(debtOf(p))}・年利${S.rate}%）</button>
     ${p.cards.length?`<div class="cards"><p class="label" style="margin-top:6px">カードを使う</p>${p.cards.map((c,i)=>{const C=CARDS[c]||{n:c,d:""};return `<button class="cardbtn ${C.t==="attack"?"atk":""}" data-card="${i}" ${cardDisabled(c)?"disabled":""}><span><b>${C.n}</b></span><small>${c==="omamori"?"持っているだけで効果":C.d}</small></button>`}).join("")}</div>`:""}`;return}
   if(S.phase==="choose"&&CAND){const dd=distTo(S.dest);const list=[...CAND.keys()].sort((x,y)=>dd[x]-dd[y]);
-    a.innerHTML=`<p class="label">止まるマスを選ぶ<small style="font-weight:400;letter-spacing:0;margin-left:6px">地図の光るマスをタップしても選べます</small></p><div class="chips">${list.map(id=>{const n=N[id],c=n.type==="st"?"var(--ink)":`var(--${n.type})`;return `<button class="chip" data-go="${id}"><span class="sq" style="background:${c}"></span>${sqName(id)}<small>${id===S.dest?"目的地！":"あと"+dd[id]}${possessed()&&passes(CAND.get(id))?"・押し付け":""}</small></button>`}).join("")}</div>`;return}
+    a.innerHTML=`<p class="label">止まるマスを選ぶ<small style="font-weight:400;letter-spacing:0;margin-left:6px">地図の光るマスをタップしても選べます</small></p><div class="chips">${list.map(id=>{const n=N[id],c=n.type==="st"?"var(--ink)":`var(--${n.type})`;return `<button class="chip" data-go="${id}"><span class="sq" style="background:${c}"></span>${sqName(id)}<small>${id===S.dest?"目的地！":"あと"+dd[id]}${possessed()&&passes(CAND.get(id))?`・${esc(passTo(CAND.get(id)))}に押し付け`:""}</small></button>`}).join("")}</div>`;return}
   a.innerHTML=`<p class="label">${esc(p.name)}の番</p>${diceHTML(S.lastDice)}<p class="hint">${p.cpu?"CPUが考えています…":"移動中…"}</p>`;
 }
 function renderLog(){if(!S)return;$("#log ol").innerHTML=S.log.slice(0,8).map(t=>`<li>${esc(t)}</li>`).join("")}
@@ -2300,7 +2535,7 @@ async function fukuStart(p){const y=S.yokai;y.good=rnd(3,5);y.form=0;y.turns=0;S
   setScene("fuku","狸が改心した！");
   const pr=modal(`${sceneHTML("fuku")}<div class="cer-rank r1 arr">狸が改心した！</div><h2 class="cer-name">福だぬき 降臨</h2><p>${esc(p.name)}に取り憑いていた${YOKAI[0].n}が改心しました。これから${y.good}回、${esc(p.name)}の番の終わりに良いことだけをしてくれます。</p><p class="hint">ほかのオーナーが同じマスにぴったり止まると、福だぬきを奪われます。</p>`,[["つづける",1,"primary"]]);
   confetti(70);await pr}
-async function blessing(p){const y=S.yokai,r=Math.random();let m;
+async function blessing(p){const y=S.yokai,r=GR();let m;
   if(r<.35&&p.cards.length<6){const c=FUKU_CARDS[rnd(0,FUKU_CARDS.length-1)];p.cards.push(c);m=`${CARDS[c].n}を持ってきてくれた。`}
   else if(r<.8||p.cards.length>=6){const a=r100(rnd(2000,4000)*yfM());p.money+=a;gain(p,a);m=`商売繁盛のご利益で${yen(a)}の臨時収入。`}
   else{S.extraRoll=true;m="もう一度サイコロを振らせてくれる。"}
@@ -2310,32 +2545,38 @@ async function blessing(p){const y=S.yokai,r=Math.random();let m;
 async function stealFuku(){const y=S.yokai;if(!S.rules.yokai||!y.good||y.owner==null||y.owner===S.cur)return;const h=S.players[y.owner],p=cp();if(h.pos!==p.pos)return;
   y.owner=S.cur;log(`${p.name}が${h.name}から福だぬきを奪った！`);Snd.sfx("pass");placeTokens();render();await say(V(`やりました！ ${p.name}が${h.name}から福だぬきを奪いましたよ！`,`${p.name}が${h.name}から福だぬきを奪いました。`),"fuku")}
 const passes=path=>path.slice(1).some(id=>S.players.some((q,j)=>j!==S.cur&&q.pos===id));
+const otherAt=id=>S.players.some((q,j)=>j!==S.cur&&q.pos===id);
+/* 押し付ける相手の名前（道の途中で最初に重なるオーナー） */
+function passTo(path){for(const id of path.slice(1)){const q=S.players.find((q,j)=>j!==S.cur&&q.pos===id);if(q)return q.name}return null}
+function reachP(p,t){return reach(p.pos,t,S.dest,S.rules.exact,possessed()?otherAt:null)}
 function newGame(seats,years,assist,rules,mapId,mode){useMap(mapId);
   const props=Object.fromEntries(STATIONS.map(s=>[s[0],clone(master(s[0]))]));
-  S={players:seats.map((s,i)=>({name:s.name,cpu:s.cpu,color:s.color,idx:i,money:10000,pos:"東京",cards:["kyuko"],slow:0,rest:0,debt:0,title:0,style:s.cpu?["aggressive","cautious","normal","normal"][(s.color+3)%4]:null})),rate:ECON.rateStart,season:"spring",cur:0,year:1,month:0,years,assist,rules,map:CUR_MAP,yokai:{owner:null,form:0,turns:0},props,owners:{},log:[],phase:"busy",dice:1,lastDice:null,tv:TITLE_V};
+  S={players:seats.map((s,i)=>({name:s.name,cpu:s.cpu,color:s.color,idx:i,money:10000+(nyNow()?NY_GIFT:0),pos:"東京",cards:["kyuko"],slow:0,rest:0,debt:0,title:0,style:s.cpu?["aggressive","cautious","normal","normal"][(s.color+3)%4]:null})),rate:ECON.rateStart,season:"spring",cur:0,year:1,month:0,years,assist,rules,map:CUR_MAP,yokai:{owner:null,form:0,turns:0},props,owners:{},log:[],phase:"busy",dice:1,lastDice:null,tv:TITLE_V,ny:nyNow()};drawNY();
   STATIONS.forEach(([n])=>S.owners[n]=props[n].map(()=>null));S.props[HQ]=clone(HQ_PROPS);S.owners[HQ]=HQ_PROPS.map(()=>null);S.yaku={};
   S.mode=mode||"multi";S.players.forEach(p=>p.st=newSt());S.destFrom="東京";S.dest="東京";snapshot("開始");const first=pickDest("東京");
   buildTokens();log(`${years}年間の旅が東京駅から始まりました。`);render();
-  (async()=>{await say(`ご乗車ありがとうございます！ ${years}年間の旅、東京駅から出発進行です。`,"title");await revealDest(first,"最初の目的地は……");startTurn()})();
+  (async()=>{await say(`ご乗車ありがとうございます！ ${years}年間の旅、東京駅から出発進行です。`,"title");
+    if(S.ny){log(`新春特別運行：全員にお年玉${yen(NY_GIFT)}。`);await say(`新春特別運行です！ あけましておめでとうございます。オーナー全員に、お年玉${yen(NY_GIFT)}が配られました。`,"newyear")}await revealDest(first,"最初の目的地は……");startTurn()})();
 }
 async function startTurn(){CAND=null;S.dice=1;S.parity=null;S.dbl=false;const p=cp();
-  if(p.rest>0){p.rest--;S.phase="busy";render();focus(p.pos);log(`${p.name}は運休で1回休み。`);await say(V(`${p.name}は運休中です。今回はお休みですね。`,`${p.name}は運休のため、1回休みです。`),"rest");return endTurn()}
-  if(p.cpu){S.phase="busy";setScene("cpu",`${p.name}の番です。`);render();autosave();focus(p.pos);await wait(500);await cpuTurn()}
-  else{S.phase="roll";setScene("roll",`${p.name}の番です。さあ、サイコロをどうぞ！`);render();autosave();
+  if(p.rest>0){RESUMED=false;p.rest--;S.phase="busy";render();focus(p.pos);log(`${p.name}は運休で1回休み。`);await say(V(`${p.name}は運休中です。今回はお休みですね。`,`${p.name}は運休のため、1回休みです。`),"rest");return endTurn()}
+  const back=RESUMED&&(RQ.d.length+RQ.o.length)>0,thrown=back&&RQ.d.length>0;
+  if(p.cpu){S.phase="busy";setScene("cpu",`${p.name}の番です。`);render();newWindow();focus(p.pos);if(back)await say(`${p.name}の番です。中断する前の続きから進めます。`,"cpu");await wait(500);await cpuTurn()}
+  else{S.phase="roll";setScene("roll",thrown?`${p.name}の番です。中断する前に振ったサイコロは、そのとき出た目のまま進みます。`:`${p.name}の番です。さあ、サイコロをどうぞ！`);render();newWindow();
     if(S.players.filter(q=>!q.cpu).length>1)Snd.sfx("turn")}
 }
 async function rollDice(){const p=cp(),n=S.dice,boost=S.cur===lastPlace();let v;
-  const face=()=>S.parity&&n===1?(S.parity==="even"?[2,4,6]:[1,3,5])[rnd(0,2)]:rnd(1,6);
-  for(let i=0;i<9;i++){v=Array.from({length:n},()=>rnd(1,6));showDice(v);Snd.sfx("dice");await sleep(55)}
-  if(S.parity&&n===1)v=[face()];else if(boost)v=v.map(x=>Math.random()<.5?Math.max(x,rnd(1,6)):x);
+  const face=()=>(S.parity==="even"?[2,4,6]:[1,3,5])[drnd(0,2)];
+  for(let i=0;i<9;i++){v=Array.from({length:n},()=>crnd(1,6));showDice(v);Snd.sfx("dice");await sleep(55)}
+  if(S.parity&&n===1)v=[face()];else{v=Array.from({length:n},()=>drnd(1,6));if(boost)v=v.map(x=>gr("d")<.5?Math.max(x,drnd(1,6)):x)}
   if(!(S.parity&&n===1)&&!boost){const dd=diceOf(p);v.forEach(x=>dd[x-1]++)}
   if(S.parity){log(`${p.name}の目は${v[0]}（${v[0]%2?"半":"丁"}）。`);S.parity=null}
-  showDice(v);let t=v.reduce((a,b)=>a+b,0);
+  showDice(v);{const d=$("#dice");if(d)d.classList.add("set");const sm=v.reduce((a,b)=>a+b,0);setScene(null,v.length>1?`出た目は${v.join("と")}、合計${sm}！`:`出た目は${v[0]}！`)}await sleep(window.__FAST?0:(reduce?350:800));let t=v.reduce((a,b)=>a+b,0);
   if(S.dbl){log(`新幹線！ ${t}の倍で${t*2}マス。`);t*=2;S.dbl=false}
   if(p.slow>0){const t0=t;t=Math.max(1,Math.ceil(t/2));p.slow--;log(`${p.name}は鈍行中のため${t0}マスが${t}マスに。`);await say(V(`鈍行運転中のため、${t0}マスが半分の${t}マスになりますよ。${p.slow?`（鈍行はあと${p.slow}回）`:"（鈍行はこれでおしまいです）"}`,`${p.name}は鈍行運転中のため、${t0}マスが${t}マスになりました。${p.slow?`（残り${p.slow}回）`:"（鈍行は終了）"}`),"bad")}
   return t}
 async function humanRoll(){S.phase="busy";renderAction();const t=await rollDice();const p=cp();log(`${p.name}は${t}マス進める。`);
-  CAND=reach(p.pos,t,S.dest,S.rules.exact);
+  CAND=reachP(p,t);
   if(CAND.size===1){const id=[...CAND.keys()][0];setScene("move",V(`${t}マス進みますよ。`,`${t}マス進みます。`));return choose(id)}
   S.phase="choose";setScene("move",`${t}マス進めます。止まるマスを選んでくださいね。`);render();const ids=[...CAND.keys()];focus(ids[0])}
 async function choose(id){if(!CAND||!CAND.has(id))return;const path=CAND.get(id);CAND=null;S.phase="busy";render();await moveAlong(path);await land();await endTurn()}
@@ -2345,17 +2586,23 @@ async function moveAlong(path){const p=cp(),st=ST(p);for(let i=1;i<path.length;i
 async function passYokai(j){const y=S.yokai,from=cp(),to=S.players[j];y.owner=j;y.turns=0;
   const m=`${from.name}が${to.name}に${YOKAI[y.form].n}を押し付けた！`;log(m);Snd.sfx("pass");placeTokens();renderPlayers();await say(V(`おやおや、${from.name}が${to.name}に${YOKAI[y.form].n}を押し付けましたよ！`,`${from.name}が${to.name}に${YOKAI[y.form].n}を押し付けました。`),"pass")}
 function ownedList(i){const a=[];for(const s in S.owners)S.owners[s].forEach((o,k)=>{if(o===i)a.push([s,k,P(s)[k][1]])});return a}
+/* 物件名を並べる：「a」と「b」／「a」、「b」と「c」／5件以上は3件と「など◯件」 */
+function nameList(a){if(a.length<=1)return a.join("");if(a.length<=4)return a.slice(0,-1).join("、")+"と"+a[a.length-1];return a.slice(0,3).join("、")+`など${a.length}件`}
+/* 手放した物件を駅ごとにまとめる：長岡の「a」と「b」、仙台の「c」 */
+function soldText(items){const more=items.length>4,use=more?items.slice(0,3):items,g=[];
+  use.forEach(([st,n])=>{let x=g.find(y=>y.st===st);if(!x)g.push(x={st,ns:[]});x.ns.push(`「${n}」`)});
+  return g.map(x=>`${x.st}の${nameList(x.ns)}`).join("、")+(more?`など${items.length}件`:"")}
 function sellHalf(p,s,k){const pr=P(s)[k],v=r100(pr[1]/2);S.owners[s][k]=null;p.money+=v;return `${s}の「${pr[0]}」`}
 async function mischief(p){const mb=monoSet(p.idx);await mischief0(p);await monoLostCheck(p,mb)}
 async function mischief0(p){const y=S.yokai;y.turns++;ST(p).yokaiTurns++;let pre="",evolved=false;
   if(y.form===0&&y.turns>=6){y.form=1;y.turns=0;evolved=true;pre=`${YOKAI[0].n}が${YOKAI[1].n}に化けた！ `}
-  const f=y.form,nm=YOKAI[f].n,r=Math.random(),mine=ownedList(p.idx);let msg;
+  const f=y.form,nm=YOKAI[f].n,r=GR(),mine=ownedList(p.idx);let msg,mk="mischief";
   if(f===0){
-    if(r<.25)msg=`${nm}は昼寝している。今回は何もしなかった。`;
-    else if(r<.5){const a=r100(rnd(800,2500)*yfM());p.money-=a;msg=`${nm}が勝手に宴会を開いた。${yen(a)}の出費。`}
-    else if(r<.65&&p.cards.length){const c=p.cards.splice(rnd(0,p.cards.length-1),1)[0];msg=`${nm}が${CARDS[c].n}を食べてしまった。`}
-    else if(r<.8&&mine.length){mine.sort((a,b)=>a[2]-b[2]);msg=`${nm}が${sellHalf(p,mine[0][0],mine[0][1])}を半値で売り払った。`}
-    else{const a=r100(2000*yfM());p.money-=a;msg=`${nm}が狸の置物を大量に買い込んだ。${yen(a)}の出費。`}
+    if(r<.25){msg=`${nm}は昼寝している。今回は何もしなかった。`;mk="mis_nap"}
+    else if(r<.5){const a=r100(rnd(800,2500)*yfM());p.money-=a;msg=`${nm}が勝手に宴会を開いた。${yen(a)}の出費。`;mk="mis_party"}
+    else if(r<.65&&p.cards.length){const c=p.cards.splice(rnd(0,p.cards.length-1),1)[0];msg=`${nm}が${CARDS[c].n}を食べてしまった。`;mk="mis_card"}
+    else if(r<.8&&mine.length){mine.sort((a,b)=>a[2]-b[2]);msg=`${nm}が${sellHalf(p,mine[0][0],mine[0][1])}を半値で売り払った。`;mk="mis_sell"}
+    else{const a=r100(2000*yfM());p.money-=a;msg=`${nm}が狸の置物を大量に買い込んだ。${yen(a)}の出費。`;mk="mis_figs"}
   }else{
     if(r<.1)msg=`${nm}は腹鼓を打っている。今回は何もしなかった。`;
     else if(r<.45){const a=r100(rnd(4000,10000)*yfM());p.money-=a;msg=`${nm}が温泉街で豪遊した。${yen(a)}の出費。`}
@@ -2363,12 +2610,12 @@ async function mischief0(p){const y=S.yokai;y.turns++;ST(p).yokaiTurns++;let pre
     else if(r<.85&&p.cards.length){p.cards=[];msg=`${nm}がカードをすべて食べてしまった。`}
     else{const a=r100(rnd(3000,6000)*yfM());p.money-=a;msg=`${nm}が駅前で大騒ぎした。後始末に${yen(a)}かかった。`}
   }
-  msg=pre+msg;log(`${p.name}：${msg}`);Snd.sfx("yokai");render();const key=evolved||f===1?"bigyokai":"mischief";
+  msg=pre+msg;log(`${p.name}：${msg}`);Snd.sfx("yokai");render();const key=evolved||f===1?"bigyokai":mk;
   if(p.cpu)await say(`${p.name}のもとで、${msg}`,key);
   else{setScene(key,msg);await modal(`${sceneHTML(key)}<h2>${nm}のしわざ</h2><p>${esc(msg)}</p><p class="hint">ほかのオーナーのいるマスを通るか同じマスに止まると、${nm}を押し付けられます。お祓いカードや妖怪なすりつけカードでも追い払えます。</p>`,[["つづける",1,"primary"]])}}
 /* cards */
 const GOOD_W={shinkansen:9,chouhan:12,kyuko:20,tokkyu:12,buttobi:10,rinji:14,oharai:6,ashidome:8,donko:7,goudatsu:7,buttobashi:5,nasuri:4,omamori:7};
-function randomCard(){const ks=Object.keys(GOOD_W).filter(k=>(S.rules.yokai||!CARDS[k].yokai)&&(k!=="shinkansen"||S.shin));let tot=ks.reduce((a,k)=>a+GOOD_W[k],0),r=Math.random()*tot;for(const k of ks){r-=GOOD_W[k];if(r<0)return k}return "kyuko"}
+function randomCard(){const ks=Object.keys(GOOD_W).filter(k=>(S.rules.yokai||!CARDS[k].yokai)&&(k!=="shinkansen"||S.shin));let tot=ks.reduce((a,k)=>a+GOOD_W[k],0),r=GR()*tot;for(const k of ks){r-=GOOD_W[k];if(r<0)return k}return "kyuko"}
 async function badCard(p){const ks=Object.keys(BAD),k=ks[rnd(0,ks.length-1)];let m;ST(p).bad++;
   if(k==="slow"){p.slow=3;m="3回の間、サイコロの目が半分になります。"}
   else if(k==="rest"){p.rest=(p.rest||0)+1;m="次の番は1回休みです。"}
@@ -2378,7 +2625,7 @@ async function badCard(p){const ks=Object.keys(BAD),k=ks[rnd(0,ks.length-1)];let
 async function land(){await stealFuku();const p=cp(),n=N[p.pos];
   if(p.pos===S.dest)await arrive(p);
   if(n.type==="st"){await quiz(p);
-    if(p.cpu){const was=isMono(n.id,p.idx);const b=cpuBuy(p,n.id);if(b.length){Snd.sfx("buy");render();await say(`${p.name}が${n.id}駅で物件を${b.length}件購入しました。`,"buy");if(!was&&isMono(n.id,p.idx))await monoCelebrate(p,n.id)}
+    if(p.cpu){const was=isMono(n.id,p.idx);const b=cpuBuy(p,n.id);if(b.length){Snd.sfx("buy");render();await say(`${p.name}が${n.id}駅で${nameList(b.map(k=>`「${P(n.id)[k][0]}」`))}を購入しました。`,"buy");if(!was&&isMono(n.id,p.idx))await monoCelebrate(p,n.id)}
       if(hqGate(n.id)){const h=cpuBuy(p,HQ);if(h.length){Snd.sfx("buy");render();await say(`${p.name}が${HQ_NAME}で${h.map(k=>HQ_PROPS[k][0]).join("・")}を買収しました。`,"buy")}}}
     else{const was=isMono(n.id,p.idx)&&S.owners[n.id].length>0;await shopModal(p,n.id);if(!was&&S.owners[n.id].length&&isMono(n.id,p.idx))await monoCelebrate(p,n.id);if(hqGate(n.id))await shopModal(p,HQ)}}
   else if(n.type==="plus"){const amt=r100(rnd(800,2500)*yf());p.money+=amt;ST(p).plus++;gain(p,amt);const m=PLUS_MSG[rnd(0,PLUS_MSG.length-1)];log(`${p.name}：${m}。${yen(amt)}の収入。`);Snd.sfx("plus");render();await say(V(`青マスです！ ${m}。${p.name}に${yen(amt)}の収入ですよ！`,`青マス。${m}。${p.name}に${yen(amt)}の収入です。`),n.sea?"sea":"plus")}
@@ -2387,7 +2634,7 @@ async function land(){await stealFuku();const p=cp(),n=N[p.pos];
     else if(winter&&n.y<MAP.snowY){mult=2;m="大雪で除雪費がかかった";key="snow"}
     else m=MINUS_MSG[rnd(0,MINUS_MSG.length-1)];
     const amt=r100(rnd(600,2000)*yf()*mult);p.money-=amt;ST(p).minus++;gain(p,-amt);log(`${p.name}：${m}。${yen(amt)}の出費。`);Snd.sfx("minus");render();await say(V(`おっと、赤マス……。${m}。${p.name}は${yen(amt)}の出費です。`,`赤マス。${m}。${p.name}は${yen(amt)}の出費です。`),key)}
-  else if(n.type==="card"){if(Math.random()<.25)await badCard(p);
+  else if(n.type==="card"){if(GR()<.25)await badCard(p);
     else if(p.cards.length>=6){log(`${p.name}：カードがいっぱいで受け取れませんでした。`);await say(V(`カードマスです。でも${p.name}はカードがいっぱいで、受け取れませんでした。`,`カードマス。${p.name}はカードが満杯のため、受け取れませんでした。`),"card")}
     else{const c=randomCard();p.cards.push(c);log(`${p.name}が${CARDS[c].n}を手に入れた。`);Snd.sfx("card");render();await say(V(`カードマスです！ ${p.name}が${CARDS[c].n}を手に入れましたよ。`,`カードマス。${p.name}が${CARDS[c].n}を手に入れました。`),"card")}}
   else if(n.type==="shop")await cardShop(p);
@@ -2409,11 +2656,18 @@ async function arrive(p){const dist=distTo(S.destFrom)[S.dest]||14;const amt=r10
   if(yk){render();await say(yk,"yokai")}
 }
 async function revealDest(next,title){
-  const pr=modal(`${sceneHTML("roulette")}<h2>${title||"次の目的地は……"}</h2><div class="roulette" id="roul">？</div><p class="hint" id="roulHint" style="text-align:center">ルーレットを回しています</p>`,[["つづける",1,"primary"]]);
-  $("#modalBtns").hidden=true;const names=STATIONS.map(s=>s[0]).filter(n=>n!==next);let d=45;const steps=reduce?1:18;
-  for(let i=0;i<steps;i++){$("#roul").textContent=names[rnd(0,names.length-1)];Snd.sfx("dice");await sleep(d);d*=1.15}
-  S.dest=next;log(`次の目的地は${next}駅です。`);$("#roul").textContent=next+"駅";$("#roul").classList.add("hit");Snd.sfx("settle");
-  $("#roulHint").textContent=`${title?"最初":"次"}の目的地は「${next}駅」です！地図の赤い旗を目指しましょう。`;setScene("roulette",V(`次の目的地は${next}駅です！`,`次の目的地は${next}駅です。`));render();focus(next);
+  const pr=modal(`<div class="scene-pic" id="roulPic">${artHTML("roulette")}</div><h2>${title||"次の目的地は……"}</h2><div class="roulette roll" id="roulBox" aria-live="off"><span class="lab">行先</span><span class="gh gh1"></span><span class="rt" id="roul">？</span><span class="gh gh2"></span></div><p class="hint" id="roulHint" style="text-align:center">ルーレットを回しています</p>`,[["つづける",1,"primary"]]);
+  $("#modalBtns").hidden=true;const names=STATIONS.map(s=>s[0]).filter(n=>n!==next),pick=()=>names[crnd(0,names.length-1)];let d=45;const steps=reduce?1:18;
+  // the wheel turns while the names roll, slowing down with them
+  let spinning=!reduce&&!SCENE_IMG.roulette,ang=0,vel=1.6,last=performance.now();const rot=$("#roulPic .rw-spin");
+  const turn=t=>{if(!spinning||!rot)return;const dt=Math.min(50,t-last);last=t;ang=(ang+vel*dt)%360;vel=Math.max(.08,vel*Math.pow(.99935,dt));rot.setAttribute("transform",`rotate(${ang.toFixed(1)})`);requestAnimationFrame(turn)};
+  if(spinning&&rot)requestAnimationFrame(turn);
+  const gh=document.querySelectorAll("#roulBox .gh");
+  for(let i=0;i<steps;i++){$("#roul").textContent=pick();gh[0].textContent=pick();gh[1].textContent=pick();Snd.sfx("dice");await sleep(d);d*=1.15}
+  spinning=false;
+  S.dest=next;log(`次の目的地は${next}駅です。`);$("#roul").textContent=next;$("#roulBox").classList.remove("roll");$("#roulBox").classList.add("hit");Snd.sfx("settle");
+  if(!SCENE_IMG.roulette)$("#roulPic").innerHTML=sceneSVG("roulstop");
+  $("#roulHint").textContent=`${title?"最初":"次"}の目的地は「${next}駅」です！地図の赤い旗を目指しましょう。`;setScene(SCENE_IMG.roulette?"roulette":"roulstop",V(`次の目的地は${next}駅です！`,`次の目的地は${next}駅です。`));render();focus(next);
   $("#modalBtns").hidden=false;$("#modalBtns button").focus();await pr}
 function isMono(st,i){return S.owners[st].every(x=>x===i)}
 const MONO_MULT=1.3,TOP_MULT=1.6;
@@ -2489,7 +2743,7 @@ function pickQuestion(){const N=QUIZ.length,used=S.quizUsed||(S.quizUsed=[]);
   if(!pool.length){seen=[];pool=all.filter(i=>!used.includes(i))}
   if(!pool.length){used.length=0;pool=all}
   const i=pool[rnd(0,pool.length-1)];seen.push(i);used.push(i);GP.quizSeen=seen;saveGP();return [QUIZ[i],QUIZ_EXPL[i]]}
-async function quiz(p){if(p.cpu||!S.rules.quiz||Math.random()>=1/3)return;
+async function quiz(p){if(p.cpu||!S.rules.quiz||GR()>=1/3)return;
   const[q,ex]=pickQuestion(),[genre,text,ans]=q,opts=shuffle(q.slice(2,6)),rw=REWARDS[rnd(0,REWARDS.length-1)];
   setScene("quiz","ここでクイズです！");
   const ok=await new Promise(res=>{const body=$("#modalBody");Snd.sfx("turn");let result=false;
@@ -2534,7 +2788,7 @@ async function useCard(p,i){const c=p.cards[i];
   else if(c==="oharai"){if(possessed()){const nm=YOKAI[S.yokai.form].n;S.yokai={owner:null,form:0,turns:0};Snd.sfx("settle");log(`${p.name}がお祓いで${nm}を追い払った。次の目的地到着まで現れません。`);render();await say(V(`お祓い成功です！ ${nm}は${p.name}のもとから去っていきましたよ。`,`お祓い成功。${nm}は${p.name}のもとから去りました。`),"oharai")}else toast("取り憑いている妖怪がいませんでした")}
   else if(c==="buttobi"){const to=STATIONS[rnd(0,STATIONS.length-1)][0];p.pos=to;placeTokens();focus(to);Snd.sfx("warp");log(`${p.name}が${to}駅へワープ。`);await say(V(`ぶっとびカード！ ${p.name}は${to}駅までぶっとびました！`,`ぶっとびカード。${p.name}は${to}駅へ移動しました。`),"warp");return "warp"}
   else if(c==="chouhan"){const d=distTo(S.dest)[p.pos];let pick;
-    if(p.cpu)pick=d>=1&&d<=6?(d%2?"odd":"even"):(Math.random()<.5?"odd":"even");
+    if(p.cpu)pick=d>=1&&d<=6?(d%2?"odd":"even"):(GR()<.5?"odd":"even");
     else{setScene("chouhan","丁か、半か！");pick=await modal(`${sceneHTML("chouhan")}<h2>丁か、半か！</h2><p>次のサイコロの目を、丁（偶数：2・4・6）か半（奇数：1・3・5）のどちらかに限定します。</p><p class="hint">目的地「${esc(S.dest)}」まであと${d}マス${d<=6?`（${d%2?"半":"丁"}なら当たりの目が入っています）`:""}。</p>`,[["半（奇数）","odd"],["丁（偶数）","even","primary"]])}
     S.parity=pick==="odd"?"odd":"even";const nm=S.parity==="odd"?"半":"丁";log(`${p.name}が丁半カードで「${nm}」に張った。`);
     const m=V(`「${nm}」に張りました！ 次の目は${nm==="丁"?"2・4・6":"1・3・5"}のどれかですよ。`,`${p.name}が丁半カードを使用。次の目は「${nm}」です。`);if(p.cpu)await say(m,"chouhan");else setScene("roll",m)}
@@ -2545,24 +2799,24 @@ async function cpuTurn(){const p=cp();const d=distTo(S.dest)[p.pos];cpuRepay(p);
   let ri=p.cards.indexOf("rinji");while(ri>=0){await useCard(p,ri);ri=p.cards.indexOf("rinji")}
   const oi=p.cards.indexOf("oharai");if(oi>=0&&possessed())await useCard(p,oi);
   const ni=p.cards.indexOf("nasuri");if(ni>=0&&possessed())await useCard(p,ni);
-  const ai=p.cards.findIndex(c=>CARDS[c]&&CARDS[c].t==="attack"&&c!=="nasuri");if(ai>=0&&Math.random()<.5)await useCard(p,ai);
-  const bi=p.cards.indexOf("buttobi");if(bi>=0&&d>=24&&Math.random()<.6){await useCard(p,bi);S.phase="busy";await land();return endTurn()}
+  const ai=p.cards.findIndex(c=>CARDS[c]&&CARDS[c].t==="attack"&&c!=="nasuri");if(ai>=0&&GR()<.5)await useCard(p,ai);
+  const bi=p.cards.indexOf("buttobi");if(bi>=0&&d>=24&&GR()<.6){await useCard(p,bi);S.phase="busy";await land();return endTurn()}
   const ci=p.cards.indexOf("chouhan"),si=p.cards.indexOf("shinkansen"),ti=p.cards.indexOf("tokkyu"),ki=p.cards.indexOf("kyuko");
   if(ci>=0&&d>=1&&d<=6&&S.rules.exact&&!p.slow)await useCard(p,ci);else if(si>=0&&d>=16)await useCard(p,si);else if(ti>=0&&d>=10)await useCard(p,ti);else if(ki>=0&&d>=6)await useCard(p,ki);
   renderAction();const t=await rollDice();log(`${p.name}は${t}マス進める。`);setScene("cpu",`${p.name}は${t}マス進みます。`);
-  const r=reach(p.pos,t,S.dest,S.rules.exact),dd=distTo(S.dest),pref={plus:0,card:1,shop:1,st:2,minus:3},ps=possessed();
+  const r=reachP(p,t),dd=distTo(S.dest),pref={plus:0,card:1,shop:1,st:2,minus:3},ps=possessed();
   const fk=S.rules.yokai&&S.yokai.good&&S.yokai.owner!=null&&S.yokai.owner!==S.cur?S.players[S.yokai.owner].pos:null;
   const key=id=>[id===S.dest?0:1,(ps&&passes(r.get(id)))||id===fk?0:1,dd[id],pref[N[id].type]];
   const best=[...r.keys()].sort((a,b)=>{const A=key(a),B=key(b);for(let i=0;i<4;i++)if(A[i]!==B[i])return A[i]-B[i];return 0})[0];
   await wait(400);await moveAlong(r.get(best));await land();return endTurn()}
 async function forceSell(p){const mb=monoSet(p.idx);await forceSell0(p);await monoLostCheck(p,mb)}
 async function forceSell0(p){const mine=ownedList(p.idx).sort((a,b)=>a[2]-b[2]);
-  let sold=0;while(p.money<0&&mine.length){const[s,k,v]=mine.shift();S.owners[s][k]=null;p.money+=v;sold++;log(`${p.name}が借金返済のため${s}の「${P(s)[k][0]}」を売却。`)}
-  if(sold){render();await say(V(`${p.name}は借金返済のため、物件を${sold}件手放しました……。`,`${p.name}は借金返済のため、物件を${sold}件売却しました。`),"minus")}}
+  const sold=[];while(p.money<0&&mine.length){const[s,k,v]=mine.shift();S.owners[s][k]=null;p.money+=v;sold.push([s,P(s)[k][0]]);log(`${p.name}が借金返済のため${s}の「${P(s)[k][0]}」を売却。`)}
+  if(sold.length){const nm=soldText(sold);render();await say(V(`${p.name}は借金返済のため、${nm}を手放しました……。`,`${p.name}は借金返済のため、${nm}を売却しました。`),"minus")}}
 async function endTurn(){const p=cp();
   if(S.extraRoll){S.extraRoll=false;if(p.money<0)await forceSell(p);await checkTitles();await say(V(`${p.name}はもう一回サイコロを振れますよ！`,`${p.name}はもう一度サイコロを振ります。`),"roll");return startTurn()}
   if(blessed()){await blessing(p);if(S.extraRoll){S.extraRoll=false;if(p.money<0)await forceSell(p);render();return startTurn()}}
-  else if(possessed()){if(Math.random()<fukuChance(S.cur)){await fukuStart(p);await blessing(p);if(S.extraRoll){S.extraRoll=false;render();return startTurn()}}else await mischief(p)}
+  else if(possessed()){if(GR()<fukuChance(S.cur)){await fukuStart(p);await blessing(p);if(S.extraRoll){S.extraRoll=false;render();return startTurn()}}else await mischief(p)}
   if(p.money<0)await forceSell(p);
   S.cur=(S.cur+1)%S.players.length;
   if(S.cur===0){S.month++;if(S.month===6)await settle(false);if(S.month>=12){await settle(true);S.month=0;S.year++;if(S.year>S.years){await checkTitles();return gameOver()}await eraTurn()}await seasonTurn();await monthEvents();snapshot(`${S.year}年${MONTHS[S.month]}`)}
@@ -2570,7 +2824,7 @@ async function endTurn(){const p=cp();
 
 /* ---------- title & setup ---------- */
 const VERSION="ver 1.0";
-async function showTitle(){$("#title").hidden=false;$("#tTrial").hidden=isFull();if(IAP())$("#tTrial").innerHTML=`無料版：3年のゲームを遊べます。5・10・20年の長期戦と、時代の大波・福だぬき・役などのやり込みは製品版で。<br><button type="button" class="btn primary" data-iapbuy style="margin-top:6px">製品版を購入（買い切り ${esc(IAP_PRICE)}）</button>`;applySeason();Snd.setTrack("title");setView();$("#tVisual").innerHTML=artHTML("title");
+async function showTitle(){$("#title").hidden=false;{let e=$("#tNY");if(!e){e=document.createElement("p");e.id="tNY";e.className="t-note ny-note";$("#tTrial").before(e)}e.hidden=!nyNow();e.innerHTML="<b>新春特別運行中（1月11日まで）</b><br>期間中に始めたゲームは、盤面がお正月仕様になり、全員にお年玉が配られます。"}$("#tTrial").hidden=isFull();if(IAP())$("#tTrial").innerHTML=`無料版：3年のゲームを遊べます。5・10・20年の長期戦と、時代の大波・福だぬき・役などのやり込みは製品版で。<br><button type="button" class="btn primary" data-iapbuy style="margin-top:6px">製品版を購入（買い切り ${esc(IAP_PRICE)}）</button>`;applySeason();Snd.setTrack("title");setView();$("#tVisual").innerHTML=artHTML("title");
   const saved=S&&S.phase!=="over"?S:await Store.get("auto");const ok=saved&&saved.phase!=="over"&&validState(saved);
   $("#tCont").disabled=!ok;$("#tContInfo").textContent=ok?`${MAPS[saved.map||"kanto"].name}・${saved.year}年目 ${MONTHS[saved.month]}`:"保存されたゲームはありません";
   $("#tSingle").focus()}
@@ -2614,7 +2868,7 @@ function resume(state){hideTitle();useMap(state.map||"kanto");S=state;if(!S.mode
   if(!S.props){S.props=Object.fromEntries(STATIONS.map(s=>[s[0],clone(DEFAULT_PROPS[s[0]])]))}
   if(!S.owners[HQ]){S.props[HQ]=clone(HQ_PROPS);S.owners[HQ]=HQ_PROPS.map(()=>null)}if(!S.yaku)S.yaku={};
   S.players.forEach((p,i)=>{p.idx=i;if(p.color==null)p.color=i;p.slow=p.slow||0;p.rest=p.rest||0;p.debt=p.debt||0;p.title=p.title||0;if(p.cpu&&!p.style)p.style=["aggressive","cautious","normal","normal"][(i+3)%4]});if(S.rate==null)S.rate=ECON.rateStart;if(S.season==null)S.season=seasonKey(S.month);
-  buildTokens();render();startTurn()}
+  drawNY();buildTokens();render();loadRlog();startTurn()}
 async function howTo(){await modal(`<h2>遊び方</h2>
   <h3>目的</h3><p>決められた年数のあいだ駅をめぐり、最後に総資産（お金＋物件の価値）がいちばん多いオーナーの勝ちです。</p>
   <h3>進み方</h3><p>自分の番にサイコロを振り、地図で光るマスから止まる場所を選びます。目的地には、出た目とちょうど同じマス数で止まったときだけ到着できます（通り過ぎても到着にはなりません）。到着すると援助金がもらえ、ルーレットで次の目的地が決まります。</p>
