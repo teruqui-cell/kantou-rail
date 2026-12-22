@@ -352,7 +352,8 @@ body.dotfont .msgwin .scene-text{font-family:"DotGothic16",var(--f-body);font-we
   .btn.big{padding:12px;font-size:19px}
   body[data-view="roll"] #mapWrap{display:none}
   body[data-view="roll"] #action{order:1}
-  body[data-view="roll"] #log{order:2;flex:1 1 auto;min-height:0;overflow:auto}
+  body[data-view="roll"] .layout{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-right:-6px;padding:0 6px 6px 0}
+  body[data-view="roll"] #log{order:2;flex:1 0 auto}
   body[data-view="roll"] .scene{max-height:24vh;width:100%}
   body[data-view="map"] #mapWrap{order:1}
   body[data-view="map"] #log{order:2}
@@ -986,11 +987,14 @@ const YAKU_TOP_MULT=2.0;
 const HQ_AREA=new Set(["東京","新宿","上野","品川","八王子","横浜","鎌倉","小田原","箱根湯本","千葉","成田","銚子","木更津","館山","大宮","川越","秩父"]);
 const hqGate=st=>HQ_AREA.has(st);
 const LL=(lon,lat)=>[Math.round((lon-136)*185+60),Math.round((44-lat)*230+60)];
+/* 海岸の内側を通すための経由点 */
+const EAST_VIA={"函館|長万部":[[140.684,41.848],[140.271,42.219],[140.172,42.347]],"帯広|釧路":[[144.235,43.025],[144.304,43.021]],"東京|千葉":[[139.922,35.708],[140.005,35.702],[140.075,35.665]],"秋田|酒田":[[140.097,39.512],[140.058,39.357],[139.904,39.013]],"新庄|秋田":[[140.236,39.049],[140.249,39.468]]};
+EAST_EDGES.forEach((e,i)=>{const p=EAST_VIA[e[0]+"|"+e[1]];if(p&&!(e[2]||0)){const c=e.slice();c[2]=0;c[3]=p;EAST_EDGES[i]=c}});
 const MAPS={
   kanto:{name:"関東甲信越編",title:"大人の鉄道すごろく 関東甲信越編",w:1060,h:1120,stations:KANTO_ST,edges:KANTO_EDGES,prefs:KANTO_PREFS,prefSize:58,
     shops:[["大宮","高崎"],["東京","千葉"],["諏訪","甲府"],["長岡","越後湯沢"]],minDest:14,snowY:600,desc:"38駅。目的地が近く、短時間で遊べます。"},
   east:{name:"東日本編",title:"大人の鉄道すごろく 東日本編",w:1720,h:2300,
-    stations:EAST_LL.map(([n,lo,la,lp])=>{const[x,y]=LL(lo,la);return[n,x,y,lp,EAST_PROPS[n]||KANTO_ST.find(s=>s[0]===n)[4]]}),
+    stations:EAST_LL.map(([n,lo,la,lp])=>{if(n==="大洗"){lo=140.565;la=36.113}const[x,y]=LL(lo,la);return[n,x,y,lp,EAST_PROPS[n]||KANTO_ST.find(s=>s[0]===n)[4]]}),
     edges:EAST_EDGES,prefs:EAST_PREFS.map(([n,lo,la])=>[n,...LL(lo,la)]),prefSize:96,
     shops:[["郡山","福島"],["盛岡","八戸"],["富山","金沢"],["札幌","旭川"],["大宮","高崎"],["秋田","酒田"]],minDest:22,snowY:LL(0,36.8)[1],
     desc:"北海道から静岡・北陸までの62駅。青函トンネルと、大洗―苫小牧・新潟―小樽の2つのフェリー航路があります。"}
@@ -1701,7 +1705,7 @@ function placeTokens(){if(!S)return;const heads=[],groups={};S.players.forEach((
     if(on){yokEl.lastChild.textContent=y.good?"福":YOKAI[y.form].s;yokEl.classList.toggle("fuku",!!y.good);yokEl.style.transform=`translate(${heads[y.owner][0]+20}px,${heads[y.owner][1]-20}px)`;gTok.appendChild(yokEl)}}}
 function baseW(){const w=$("#mapWrap");return Math.min(w.clientWidth,w.clientHeight*VW/VH)}
 function applyZoom(){const svg=$("#map"),W=Math.max(baseW(),VW*scale);svg.style.width=W+"px";svg.style.height=W*VH/VW+"px"}
-function focus(id,smooth=true){const w=$("#mapWrap"),sc=$("#map").clientWidth/VW,n=N[id];if(!n)return;w.scrollTo({left:n.x*sc-w.clientWidth/2,top:n.y*sc-w.clientHeight/2,behavior:smooth&&!reduce?"smooth":"auto"})}
+function focus(id,smooth=true){const w=$("#mapWrap"),sc=$("#map").clientWidth/VW,n=N[id];if(!n)return;const a=$("#map").getBoundingClientRect(),q=w.getBoundingClientRect(),ox=a.left-q.left+w.scrollLeft,oy=a.top-q.top+w.scrollTop;w.scrollTo({left:ox+n.x*sc-w.clientWidth/2,top:oy+n.y*sc-w.clientHeight/2,behavior:smooth&&!reduce?"smooth":"auto"})}
 
 /* ---------- scene illustrations (placeholders; img/<key>.png or .webp on the site replaces them) ---------- */
 const SCENE_KEYS={roll:"サイコロを振る",move:"移動中",cpu:"CPUの番",plus:"青マス（収入）",minus:"赤マス（出費）",snow:"赤マス・冬（大雪）",sea:"航路の赤マス・海",card:"カードマス",bad:"災難カード",shop:"カード売り場",buy:"物件購入",roulette:"目的地ルーレット",arrive:"目的地到着",quiz:"クイズ出題",correct:"クイズ正解",yokai:"たかり狸が取り憑く",mischief:"たかり狸のいたずら",mis_nap:"たかり狸の昼寝",mis_party:"たかり狸の宴会",mis_card:"たかり狸がカードを食べる",mis_sell:"たかり狸が物件を半値で売る",mis_figs:"たかり狸が置物を買い込む",bigyokai:"大だぬきに化ける",pass:"妖怪の押し付け",oharai:"お祓い成功",attack:"邪魔カードの攻撃",guard:"お守りで防御",warp:"ぶっとび（ワープ）",rest:"運休（1回休み）",settle:"決算",promote:"称号の昇格",era:"時代の大波",crash:"時代の大波（暴落）",mono:"駅の独占",chouhan:"丁半カード",fuku:"福だぬき",yaku:"役の成立",news:"経済ニュース",season:"季節のイベント",bank:"銀行",ceremony:"結果発表",rank2:"表彰（2位）",rank3:"表彰（3位）",rank4:"表彰（4位）",lose:"最下位",win:"ゲーム終了（優勝）",title:"タイトル画面",s_spring:"季節の変わり目（春）",s_summer:"季節の変わり目（夏）",s_autumn:"季節の変わり目（秋）",s_winter:"季節の変わり目（冬）",newyear:"新春特別運行（お年玉）",newyear0:"新春特別運行"};
@@ -2451,7 +2455,7 @@ async function recordsModal(){await loadRec();const body=$("#modalBody");let tab
 const pcol=i=>COLORS[S.players[i].color??i];
 function setView(){const b=document.body;let v="title";
   if(S&&$("#title").hidden){const p=cp();v=S.phase==="over"?"roll":p.cpu?"cpu":S.phase==="roll"?"roll":"map"}
-  const prev=b.dataset.view;b.dataset.view=v;b.dataset.phase=S?S.phase:"";
+  const prev=b.dataset.view;b.dataset.view=v;if(prev!==v)$(".layout").scrollTop=0;b.dataset.phase=S?S.phase:"";
   if(prev!==v&&(v==="map"||v==="cpu")){applyZoom();requestAnimationFrame(()=>S&&focus(cp().pos,false))}}
 function humanStatus(){const hs=S.players.filter(p=>!p.cpu),d=distTo(S.dest),one=hs.length===1;
   return hs.map(p=>{const i=p.idx;return `<div class="hs ${i===S.cur&&!one?"on":""}"><span class="dot" style="background:${pcol(i)}"></span><b class="hs-nm">${esc(p.name)}</b>${ttlTag(p)}<span class="sb-money ${p.money<0?"neg":""}">${yen(p.money)}</span><span class="sb-dist">総資産${yen(netWorth(i))}・${esc(S.dest)}まで${d[p.pos]}マス・カード${p.cards.length}枚</span>${statusTags(p)}</div>`}).join("")}
@@ -2578,7 +2582,7 @@ async function rollDice(){const p=cp(),n=S.dice,boost=S.cur===lastPlace();let v;
 async function humanRoll(){S.phase="busy";renderAction();const t=await rollDice();const p=cp();log(`${p.name}は${t}マス進める。`);
   CAND=reachP(p,t);
   if(CAND.size===1){const id=[...CAND.keys()][0];setScene("move",V(`${t}マス進みますよ。`,`${t}マス進みます。`));return choose(id)}
-  S.phase="choose";setScene("move",`${t}マス進めます。止まるマスを選んでくださいね。`);render();const ids=[...CAND.keys()];focus(ids[0])}
+  S.phase="choose";setScene("move",`${t}マス進めます。止まるマスを選んでくださいね。`);render();focus(cp().pos)}
 async function choose(id){if(!CAND||!CAND.has(id))return;const path=CAND.get(id);CAND=null;S.phase="busy";render();await moveAlong(path);await land();await endTurn()}
 async function moveAlong(path){const p=cp(),st=ST(p);for(let i=1;i<path.length;i++){p.pos=path[i];st.steps++;const nd=N[p.pos];if(nd.type==="st"&&!st.stations.includes(p.pos))st.stations.push(p.pos);if(nd.sea)st.sea++;placeTokens();Snd.sfx("step");if(i%3===1)focus(p.pos);
     if(possessed()){const j=S.players.findIndex((q,k)=>k!==S.cur&&q.pos===path[i]);if(j>=0)await passYokai(j)}
