@@ -1466,8 +1466,8 @@ const bigOn=()=>GP.bigFx!==false;
 function bigOpen(key){const cut=$("#bigCut"),veil=$("#bigVeil"),box=$("#log");box.style.minHeight=box.offsetHeight+"px";$("#bigPic").innerHTML=artHTML(key);cut.appendChild($("#msgWin"));cut.classList.remove("leave","tap");veil.classList.remove("leave");veil.hidden=false;cut.hidden=false}
 function bigClose(){return new Promise(r=>{const cut=$("#bigCut"),veil=$("#bigVeil");const fin=()=>{const box=$("#log");box.insertBefore($("#msgWin"),box.querySelector(".loglabel"));box.style.minHeight="";cut.hidden=true;veil.hidden=true;cut.classList.remove("leave","tap");veil.classList.remove("leave");cut.onclick=null;r()};
   if(window.__FAST||reduce)return fin();cut.classList.add("leave");veil.classList.add("leave");setTimeout(fin,230)})}
-function say(text,key,mode){return new Promise(res=>{if(key&&key!==curScene){curScene=key;$("#scene").innerHTML=artHTML(key)}const big=!!key&&BIG_SAY.has(key)&&bigOn();if(big)bigOpen(key);msgMode(mode);const typeMs=typeText(text);document.body.dataset.wait="1";const box=$("#log"),layer=$("#msgLayer"),h=$("#sceneHint");box.classList.add("active");let t=null;
-  const done=()=>{clearTimeout(t);delete document.body.dataset.wait;box.classList.remove("active");h.textContent="";h.className="scene-hint";layer.hidden=true;box.onclick=null;layer.onclick=null;removeEventListener("keydown",kd);if(big)bigClose().then(res);else res()};
+function say(text,key,mode){return new Promise(res=>{if(key&&key!==curScene){curScene=key;$("#scene").innerHTML=artHTML(key)}const big=!!key&&BIG_SAY.has(key)&&bigOn();if(big)bigOpen(key);msgMode(mode);const typeMs=typeText(text);document.body.dataset.wait="1";const box=$("#log"),layer=$("#msgLayer"),h=$("#sceneHint");box.classList.add("active");let t=null,ended=false;
+  const done=()=>{if(ended)return;ended=true;clearTimeout(t);delete document.body.dataset.wait;box.classList.remove("active");h.textContent="";h.className="scene-hint";layer.hidden=true;box.onclick=null;layer.onclick=null;removeEventListener("keydown",kd);if(big)bigClose().then(res);else res()};
   const adv=()=>{if(typing){typing.finish();return}done()};
   const kd=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();adv()}};
   if(GP.speed==="tap"){addEventListener("keydown",kd);box.onclick=adv;h.textContent="タップで次へ";h.className="scene-hint tap";layer.hidden=false;layer.onclick=adv;if(big){const cut=$("#bigCut");cut.classList.add("tap");cut.onclick=adv}}
@@ -2555,11 +2555,12 @@ function renderLog(){if(!S)return;$("#log ol").innerHTML=S.log.slice(0,8).map(t=
 function showDice(v){S.lastDice=v;const d=$("#dice");if(d)d.outerHTML=diceHTML(v)}
 
 /* ---------- modal ---------- */
-function modal(html,buttons,wide){return new Promise(res=>{const m=$("#modal"),body=$("#modalBody");
+let MODAL_ID=0;
+function modal(html,buttons,wide){return new Promise(res=>{const m=$("#modal"),body=$("#modalBody"),id=++MODAL_ID;let shut=false; // shut：続けて押されても1回だけ閉じる
   body.onclick=null;body.oninput=null;body.onchange=null;const pic=bigOn()&&html.startsWith('<div class="scene-pic">');$("#sheet").className="sheet"+(wide?" wide":"")+(pic?" pic":"");m.classList.toggle("pic",pic);
   body.innerHTML=html;const bb=$("#modalBtns");bb.innerHTML="";bb.hidden=false;
   buttons.forEach(([label,val,cls,before])=>{const b=document.createElement("button");b.textContent=label;b.className="btn "+(cls||"");
-    b.onclick=async()=>{if(before&&(await before())===false)return;if(pic&&!window.__FAST&&!reduce){$("#sheet").classList.add("leave");await new Promise(r=>setTimeout(r,190))}m.hidden=true;$("#sheet").classList.remove("leave");res(val)};bb.appendChild(b)});
+    b.onclick=async()=>{if(shut)return;shut=true;if(before){let ok;try{ok=await before()}catch(e){shut=false;throw e}if(ok===false){shut=false;return}}if(pic&&!window.__FAST&&!reduce){$("#sheet").classList.add("leave");await new Promise(r=>setTimeout(r,190))}if(id===MODAL_ID){m.hidden=true;$("#sheet").classList.remove("leave")}res(val)};bb.appendChild(b)});
   m.hidden=false;$("#sheet").scrollTop=0;bb.lastChild&&bb.lastChild.focus({preventScroll:true})})}
 const modalOpen=()=>!$("#modal").hidden;
 
